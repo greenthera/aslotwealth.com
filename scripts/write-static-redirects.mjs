@@ -4,10 +4,14 @@
  *
  *   out/blog/<old-slug>/index.html  →  <base>/blog/<new-slug>/
  *
- * It uses <meta http-equiv="refresh"> (works without JS and for link-preview
- * bots), location.replace() as a fallback, a plain link, and noindex so search
- * engines keep only the new URL. Normal builds (`next start`, Vercel) send a
- * real 308 from app/blog/[id]/page.tsx instead and don't need this.
+ * It uses an instant <meta http-equiv="refresh"> (works without JS and for
+ * link-preview bots; Google treats a 0-second refresh as a permanent
+ * redirect), a rel=canonical to the new https URL so search engines move the
+ * old URL's ranking to it, location.replace() as a fallback, and a plain link.
+ * No "noindex": combined with a canonical it sends Google mixed signals, and
+ * it made Search Console report the old URL as "Excluded by 'noindex' tag".
+ * Normal builds (`next start`, Vercel) send a real 308 from
+ * app/blog/[id]/page.tsx instead and don't need this.
  *
  * Usage: node scripts/write-static-redirects.mjs <projectDir> <outDir> [basePath]
  */
@@ -21,6 +25,11 @@ if (!projectDir || !outDir) {
 }
 
 const blogDir = path.join(projectDir, 'content', 'blog');
+
+// Absolute site origin for the canonical link, from public/CNAME
+// (e.g. https://aslotwealth.com). Without a custom domain it stays relative.
+const cnameFile = path.join(projectDir, 'public', 'CNAME');
+const origin = fs.existsSync(cnameFile) ? `https://${fs.readFileSync(cnameFile, 'utf8').trim()}` : '';
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** redirect_from values from a README's front matter (inline, [a, b] or "- item" list). */
@@ -64,12 +73,13 @@ for (const { name: slug } of folders) {
   for (const from of redirectFrom(md)) {
     if (live.has(from)) continue; // a real post with that name wins
     const target = escapeAttr(`${basePath}/blog/${slug}/`);
+    const canonical = escapeAttr(`${origin}${basePath}/blog/${slug}/`);
     const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Redirecting…</title>
-<meta name="robots" content="noindex">
+<link rel="canonical" href="${canonical}">
 <meta http-equiv="refresh" content="0; url=${target}">
 <script>location.replace(${JSON.stringify(`${basePath}/blog/${slug}/`)} + location.search + location.hash);</script>
 </head>

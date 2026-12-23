@@ -102,7 +102,7 @@
   .svc-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .svc-illo { max-width: 22rem; margin-left: 0; }
 }
-@media (max-width: 600px) { .svc-illo { display: none; } }
+@media (max-width: 600px) { .svc-illo { margin-inline: auto; } }
 
 /* ── Ribbon: a slow band of the four service names ──────────────── */
 .svc-ribbon { background: var(--sv-deep); color: #fff; overflow: hidden; border-block: 1px solid rgba(244, 166, 8, 0.35); }

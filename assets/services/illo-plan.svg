@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <circle cx="300" cy="225" r="185" fill="#E4EBE2"/>
+  <ellipse cx="300" cy="400" rx="200" ry="11" fill="#035127" opacity=".08"/>
+  <!-- clipboard -->
+  <rect x="200" y="78" width="200" height="300" rx="4" fill="#035127"/>
+  <rect x="216" y="100" width="168" height="262" rx="2" fill="#fff"/>
+  <rect x="256" y="66" width="88" height="30" rx="4" fill="#F4A608"/>
+  <g stroke-linecap="round">
+    <rect x="236" y="134" width="24" height="24" rx="3" fill="#F4A608"/><path d="m242 146 5 5 9-10" stroke="#fff" stroke-width="3"/><path d="M276 142h84M276 154h52" stroke="#DBE2DD" stroke-width="6"/>
+    <rect x="236" y="194" width="24" height="24" rx="3" fill="#F4A608"/><path d="m242 206 5 5 9-10" stroke="#fff" stroke-width="3"/><path d="M276 202h84M276 214h40" stroke="#DBE2DD" stroke-width="6"/>
+    <rect x="236" y="254" width="24" height="24" rx="3" fill="#fff" stroke="#035127" stroke-width="2"/><path d="M276 262h84M276 274h60" stroke="#DBE2DD" stroke-width="6"/>
+  </g>
+  <!-- shield -->
+  <path d="M410 250l52-18 52 18v42c0 38-24 60-52 72-28-12-52-34-52-72z" fill="#1F7A4C"/>
+  <path d="m440 296 16 16 30-34" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- small plant -->
+  <path d="M106 330h76l-10 64h-56z" fill="#035127"/>
+  <path d="M144 332v-58" stroke="#1F7A4C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M144 286c-18-20-42-22-58-12 16 20 40 24 58 12z" fill="#1F7A4C"/>
+  <path d="M144 276c18-22 42-24 58-14-16 22-40 26-58 14z" fill="#F4A608"/>
+  <!-- coins -->
+  <g stroke="#C98705" stroke-width="2"><ellipse cx="470" cy="392" rx="30" ry="8" fill="#F4A608"/><ellipse cx="470" cy="380" rx="30" ry="8" fill="#F9C95A"/></g>
+</svg>

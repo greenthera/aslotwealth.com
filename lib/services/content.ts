@@ -5,6 +5,8 @@
  * SERVICES lists all four services (name, URL, headline, meta description).
  * Only the ones with `built: true` have a page yet; the others are shown
  * without a link so nothing points at a page that does not exist.
+ * app/sitemap.ts reads this list, so a service enters the sitemap (with its
+ * `updated` date) on the next build once it is marked built.
  */
 
 export type ServiceSummary = {
@@ -15,7 +17,13 @@ export type ServiceSummary = {
   headline: string;
   /** The document's meta description, also used as the card summary. */
   description: string;
+  /** true once the page is live: the card links to it and it goes in the sitemap. */
   built: boolean;
+  /**
+   * Last change to the page's content (YYYY-MM-DD), used as the sitemap's
+   * lastModified. Set it when a page goes live; bump it when its content changes.
+   */
+  updated: string | null;
 };
 
 export const SERVICES: ServiceSummary[] = [
@@ -25,7 +33,8 @@ export const SERVICES: ServiceSummary[] = [
     "href": "/services/portfolio-curation/",
     "headline": "Your money has a job to do. We start by finding out what it is.",
     "description": "A portfolio built around your goals, cash flows and risk appetite, with one family team you deal with directly. AMFI-registered Mutual Fund Distributor, Surat.",
-    "built": true
+    "built": true,
+    "updated": "2026-12-23"
   },
   {
     "slug": "mutual-fund-screening",
@@ -33,7 +42,8 @@ export const SERVICES: ServiceSummary[] = [
     "href": "/services/mutual-fund-screening/",
     "headline": "Simple investments. Serious homework.",
     "description": "Past returns alone are a weak way to choose a fund. See the 12 parameters Aslot Wealth checks before suggesting a mutual fund scheme. AMFI-registered distributor.",
-    "built": false
+    "built": false,
+    "updated": null
   },
   {
     "slug": "tax-and-succession",
@@ -41,7 +51,8 @@ export const SERVICES: ServiceSummary[] = [
     "href": "/services/tax-and-succession/",
     "headline": "Grow it, keep it and pass it on.",
     "description": "Investment and tax decided together, and succession planned early, for families and business owners.",
-    "built": false
+    "built": false,
+    "updated": null
   },
   {
     "slug": "nri-and-overseas-investing",
@@ -49,7 +60,8 @@ export const SERVICES: ServiceSummary[] = [
     "href": "/services/nri-and-overseas-investing/",
     "headline": "Money across borders, with someone who answers.",
     "description": "Help for NRIs and foreign investors investing in India, and for Indians investing abroad, including ODI and EB-5. We reply within 2 hours during our working day.",
-    "built": false
+    "built": false,
+    "updated": null
   }
 ];
 

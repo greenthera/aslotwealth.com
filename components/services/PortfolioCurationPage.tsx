@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Counter from '@/components/Counter';
 import Reveal from '@/components/motion/Reveal';
@@ -227,7 +227,7 @@ const PortfolioCurationPage = () => {
               {S.faqs.map((f) => (
                 <details key={f.q}>
                   <summary>
-                    {f.q}
+                    <h3>{f.q}</h3>
                     <i aria-hidden="true" />
                   </summary>
                   <p>{f.a}</p>
@@ -273,14 +273,22 @@ const PortfolioCurationPage = () => {
       <section className="svc-band svc-others" aria-labelledby="svc-oth-h">
         <div className="container-page">
           <div className="svc-oth-head">
-            <p className="svc-label">Services</p>
-            <h2 className="svc-h2" id="svc-oth-h">Other services</h2>
+            <div>
+              <p className="svc-label">Services</p>
+              <h2 className="svc-h2" id="svc-oth-h">Other services</h2>
+            </div>
+            <Button asChild variant="outline">
+              <Link prefetch={false} href="/">
+                <ArrowLeft aria-hidden="true" />
+                Back to home
+              </Link>
+            </Button>
           </div>
           <div className="svc-oth">
             {others.map((s) => {
               const body = (
                 <>
-                  <p className="svc-t">{s.name}</p>
+                  <h3 className="svc-t">{s.name}</h3>
                   <p className="svc-hl">{s.headline}</p>
                   <p className="svc-s">{s.description}</p>
                 </>

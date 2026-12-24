@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
+import { SERVICES } from '@/lib/services/content';
 import { SITE_URL } from '@/lib/seo'; // https://aslotwealth.com — one source for every URL
 
 /**
@@ -13,6 +14,9 @@ import { SITE_URL } from '@/lib/seo'; // https://aslotwealth.com — one source 
  *                (add app/about/page.tsx → /about is listed on the next build).
  *  - Blog posts: every published folder in content/blog/ (drafts, "_template"
  *                and old redirect_from slugs are left out).
+ *  - Services:   every service marked `built: true` in lib/services/content.ts,
+ *                dated by its `updated` field. The build fails if a built
+ *                service has no page, so the sitemap never lists a 404.
  */
 export const dynamic = 'force-static';
 
@@ -25,10 +29,11 @@ const PAGES_UPDATED = '2026-09-10';
 /**
  * Pages whose content changed on a different date from PAGES_UPDATED.
  * Bump a page's date here when you edit that page's content.
+ * (Service pages are dated in lib/services/content.ts instead.)
  */
-const PAGE_UPDATED: Record<string, string> = {
-  '/services/portfolio-curation': '2026-12-23',
-};
+const PAGE_UPDATED: Record<string, string> = {};
+
+const SERVICE_HINT = { changeFrequency: 'monthly', priority: 0.8 } as const;
 
 /** Optional per-page hints; any page not listed gets the default. */
 const PAGE_HINTS: Record<string, Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'>> = {
@@ -75,6 +80,32 @@ function findPageRoutes(dir: string, route = ''): string[] {
   return routes;
 }
 
+/** "/services/portfolio-curation/" → "/services/portfolio-curation" */
+const toRoute = (href: string) => href.replace(/\/+$/, '') || '/';
+
+/**
+ * Live services from lib/services/content.ts. A service marked built must
+ * have a page, either its own folder or a dynamic [slug] route under
+ * app/services/; otherwise the build stops here rather than ship a 404.
+ */
+function liveServices(appDir: string, routes: string[]) {
+  const servicesDir = path.join(appDir, 'services');
+  const hasDynamic =
+    fs.existsSync(servicesDir) &&
+    fs.readdirSync(servicesDir).some((n) => n.startsWith('[') && fs.existsSync(path.join(servicesDir, n)));
+
+  return SERVICES.filter((s) => s.built).map((s) => {
+    const route = toRoute(s.href);
+    if (!routes.includes(route) && !hasDynamic) {
+      throw new Error(`sitemap: service "${s.slug}" is marked built but ${route} has no page.tsx`);
+    }
+    if (!s.updated) {
+      throw new Error(`sitemap: service "${s.slug}" is marked built but has no "updated" date`);
+    }
+    return { route, updated: s.updated };
+  });
+}
+
 const latest = (...dates: string[]) =>
   dates.reduce((a, b) => (new Date(b) > new Date(a) ? b : a));
 
@@ -91,11 +122,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   };
 
-  const routes = [...new Set(findPageRoutes(path.join(process.cwd(), 'app')))];
+  const appDir = path.join(process.cwd(), 'app');
+  const routes = [...new Set(findPageRoutes(appDir))];
+  const services = liveServices(appDir, routes);
+  const serviceRoutes = services.map((s) => s.route);
   const listing = ['/', '/blog'].filter((r) => routes.includes(r));
-  const others = routes.filter((r) => !listing.includes(r)).sort();
+  const others = routes.filter((r) => !listing.includes(r) && !serviceRoutes.includes(r)).sort();
 
-  // Order: homepage, /blog, newest posts, then every other page A→Z.
+  // Order: homepage, /blog, newest posts, services, then every other page A→Z.
   return [
     ...listing.map(page),
     ...posts.map((post) => ({
@@ -103,6 +137,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.updated_at),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+    })),
+    ...services.map((s) => ({
+      url: toUrl(s.route),
+      lastModified: new Date(s.updated),
+      ...SERVICE_HINT,
     })),
     ...others.map(page),
   ];

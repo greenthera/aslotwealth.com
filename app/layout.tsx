@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 import "./globals.css";
 import { withBasePath } from "@/lib/basePath";
-import { SITE_URL, homeMetadata } from "@/lib/seo";
+import { ORGANIZATION_ID, SITE_URL, homeMetadata } from "@/lib/seo";
 import Script from "next/script";
 import { CookieConsentBanner } from "@/components/CookieConsent";
 
@@ -52,6 +52,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FinancialService",
+  "@id": ORGANIZATION_ID,
   name: "Aslot Wealth Advisor",
   description:
     "Personalised investment management and wealth advisory services in Surat, practising since 1989.",

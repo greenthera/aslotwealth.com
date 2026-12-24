@@ -7,6 +7,12 @@ import type { Metadata } from 'next';
  */
 export const SITE_URL = 'https://aslotwealth.com';
 
+/**
+ * JSON-LD id of the business entity (the FinancialService in app/layout.tsx).
+ * Page-level schema (e.g. a Service) points its provider here.
+ */
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
 /** Site-wide link-preview fields (same values as before, now shared). */
 export const OPEN_GRAPH_BASE = {
   title: 'Aslot Wealth Advisor – Personalised Investment Management',

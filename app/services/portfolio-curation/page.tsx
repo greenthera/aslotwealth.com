@@ -54,14 +54,30 @@ const serviceJsonLd = {
   ],
 };
 
+/**
+ * FAQPage schema, built from the same FAQ list the page renders
+ * (PORTFOLIO_CURATION.faqs), so markup and visible text always match exactly.
+ */
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${PAGE_URL}#faq`,
+  url: PAGE_URL,
+  mainEntity: PORTFOLIO_CURATION.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+/** JSON for a <script> tag; "<" escaped so it can never close the tag early. */
+const ldJson = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
+
 export default function Page() {
   return (
     <div className="min-h-screen bg-background">
-      <script
-        type="application/ld+json"
-        // "<" escaped so the JSON can never close the script tag early.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, '\\u003c') }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqJsonLd) }} />
       <Navigation />
       <main>
         <PortfolioCurationPage />

@@ -6,7 +6,7 @@ import Counter from '@/components/Counter';
 import Reveal from '@/components/motion/Reveal';
 import ServiceToc from '@/components/services/ServiceToc';
 import { ListIcon, Sprout } from '@/components/services/icons';
-import { PORTFOLIO_CURATION as S, SERVICES, SERVICE_DISCLOSURE } from '@/lib/services/content';
+import { PORTFOLIO_CURATION as S, SERVICES, SERVICES_HUB_PATH, SERVICE_DISCLOSURE } from '@/lib/services/content';
 import { TRUST_FOOTNOTE } from '@/lib/site';
 import illoPlan from '@/assets/services/illo-plan.svg';
 import teamPragnesh from '@/assets/services/team-pragnesh.jpg';
@@ -74,7 +74,13 @@ const PortfolioCurationPage = () => {
                   <Link prefetch={false} href="/">Home</Link>
                 </li>
                 <li aria-hidden="true">/</li>
-                <li>Services</li>
+                <li>
+                  {SERVICES_HUB_PATH ? (
+                    <Link prefetch={false} href={SERVICES_HUB_PATH}>Services</Link>
+                  ) : (
+                    'Services'
+                  )}
+                </li>
                 <li aria-hidden="true">/</li>
                 <li aria-current="page">{S.name}</li>
               </ol>

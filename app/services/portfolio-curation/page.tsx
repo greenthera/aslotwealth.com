@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import PortfolioCurationPage from '@/components/services/PortfolioCurationPage';
-import { PORTFOLIO_CURATION } from '@/lib/services/content';
+import { PORTFOLIO_CURATION, SERVICES_HUB_PATH } from '@/lib/services/content';
 import { ORGANIZATION_ID, SITE_URL, pageMetadata } from '@/lib/seo';
 
 /* Page title, description and URL as given in the content document. */
@@ -70,6 +70,33 @@ const faqJsonLd = {
   })),
 };
 
+/**
+ * BreadcrumbList schema, matching the visible breadcrumb
+ * (Home / Services / Purpose-driven portfolio curation). "Services" is
+ * included only once it has a page (SERVICES_HUB_PATH), because Google
+ * rejects a middle step without a URL. Absolute https URLs with the
+ * trailing slash the live site uses.
+ */
+const crumbs: { name: string; url: string }[] = [
+  { name: 'Home', url: `${SITE_URL}/` },
+  ...(SERVICES_HUB_PATH
+    ? [{ name: 'Services', url: `${SITE_URL}${SERVICES_HUB_PATH.replace(/\/?$/, '/')}` }]
+    : []),
+  { name: PORTFOLIO_CURATION.name, url: PAGE_URL },
+];
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': `${PAGE_URL}#breadcrumb`,
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    item: c.url,
+  })),
+};
+
 /** JSON for a <script> tag; "<" escaped so it can never close the tag early. */
 const ldJson = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -78,6 +105,7 @@ export default function Page() {
     <div className="min-h-screen bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbJsonLd) }} />
       <Navigation />
       <main>
         <PortfolioCurationPage />

@@ -53,6 +53,15 @@ export const SERVICES: ServiceSummary[] = [
   }
 ];
 
+/**
+ * URL of the Services overview page, used by the service pages' breadcrumb.
+ * null while that page does not exist: "Services" then shows as plain text
+ * and is left out of the BreadcrumbList schema (Google requires a working URL
+ * for every middle step). Set it, e.g. '/services', once the page is built:
+ * the link and the schema step then appear on their own.
+ */
+export const SERVICES_HUB_PATH: string | null = null;
+
 /** Disclosure the document places at the foot of every service page. */
 export const SERVICE_DISCLOSURE = [
   "Aslot Wealth | AMFI-registered Mutual Fund Distributor | ARN-126127 Rita Aslot | LIC agents: Rita Aslot (LIC7212286F), Seema Aslot (LIC070752863)",

@@ -22,6 +22,14 @@ export const dynamic = 'force-static';
  */
 const PAGES_UPDATED = '2026-09-10';
 
+/**
+ * Pages whose content changed on a different date from PAGES_UPDATED.
+ * Bump a page's date here when you edit that page's content.
+ */
+const PAGE_UPDATED: Record<string, string> = {
+  '/services/portfolio-curation': '2026-12-23',
+};
+
 /** Optional per-page hints; any page not listed gets the default. */
 const PAGE_HINTS: Record<string, Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'>> = {
   '/': { changeFrequency: 'monthly', priority: 1.0 },
@@ -74,11 +82,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts(); // published only, newest first
   const newestPost = posts.length ? latest(...posts.map((p) => p.updated_at)) : PAGES_UPDATED;
 
-  const page = (route: string): MetadataRoute.Sitemap[number] => ({
-    url: toUrl(route),
-    lastModified: new Date(LISTS_POSTS.has(route) ? latest(PAGES_UPDATED, newestPost) : PAGES_UPDATED),
-    ...(PAGE_HINTS[route] ?? DEFAULT_HINT),
-  });
+  const page = (route: string): MetadataRoute.Sitemap[number] => {
+    const updated = PAGE_UPDATED[route] ?? PAGES_UPDATED;
+    return {
+      url: toUrl(route),
+      lastModified: new Date(LISTS_POSTS.has(route) ? latest(updated, newestPost) : updated),
+      ...(PAGE_HINTS[route] ?? DEFAULT_HINT),
+    };
+  };
 
   const routes = [...new Set(findPageRoutes(path.join(process.cwd(), 'app')))];
   const listing = ['/', '/blog'].filter((r) => routes.includes(r));

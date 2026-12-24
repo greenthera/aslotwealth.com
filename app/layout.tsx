@@ -3,7 +3,8 @@ import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 import "./globals.css";
 import { withBasePath } from "@/lib/basePath";
-import { ORGANIZATION_ID, SITE_URL, homeMetadata } from "@/lib/seo";
+import { SITE_URL, homeMetadata } from "@/lib/seo";
+import { entityJsonLd } from "@/lib/entities";
 import Script from "next/script";
 import { CookieConsentBanner } from "@/components/CookieConsent";
 
@@ -49,81 +50,6 @@ export const metadata: Metadata = {
   ...homeMetadata,
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FinancialService",
-  "@id": ORGANIZATION_ID,
-  name: "Aslot Wealth Advisor",
-  description:
-    "Personalised investment management and wealth advisory services in Surat, practising since 1989.",
-  url: SITE_URL,
-  telephone: "+91-9328826939",
-  email: "info@aslotwealth.in",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress:
-      "9, Gr. Floor, West Side, Vishwakarma Society, b/h Vishwakarma Temple, Nr. ITC Building, Majura Gate",
-    addressLocality: "Surat",
-    addressRegion: "Gujarat",
-    postalCode: "395002",
-    addressCountry: "IN",
-  },
-  geo: { "@type": "GeoCoordinates", latitude: 21.1817, longitude: 72.8195 },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-      ],
-      opens: "10:30",
-      closes: "19:00",
-    },
-  ],
-  priceRange: "₹₹₹",
-  foundingDate: "1989",
-  founder: { "@type": "Person", name: "Pragnesh Aslot" },
-  areaServed: { "@type": "State", name: "Gujarat" },
-  sameAs: [
-    "https://www.linkedin.com/in/ishan-aslot/",
-    "https://www.instagram.com/aslotwealth",
-  ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Wealth Management Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Goal-Aligned Portfolio Planning",
-          description: "Asset allocation based on life and business objectives",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Long-Term Investment Management",
-          description: "Disciplined compounding and tax-efficient strategies",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Risk Management",
-          description:
-            "Portfolio monitoring, rebalancing, and transparent reporting",
-        },
-      },
-    ],
-  },
-};
 
 export default function RootLayout({
   children,
@@ -151,7 +77,7 @@ export default function RootLayout({
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJsonLd) }}
         />
       </body>
     </html>

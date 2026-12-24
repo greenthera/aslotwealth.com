@@ -58,14 +58,17 @@ export const Section = ({
   id,
   title,
   alt = false,
+  className = '',
   children,
 }: {
   id: string;
   title: string;
   alt?: boolean;
+  /** Extra class, e.g. "svc-feature" for the dark highlighted panel. */
+  className?: string;
   children: React.ReactNode;
 }) => (
-  <section className={`svc-sec${alt ? ' alt' : ''}`} id={id} aria-labelledby={`${id}-h`}>
+  <section className={`svc-sec${alt ? ' alt' : ''}${className ? ` ${className}` : ''}`} id={id} aria-labelledby={`${id}-h`}>
     <h2 className="svc-h3" id={`${id}-h`}>{title}</h2>
     {children}
   </section>

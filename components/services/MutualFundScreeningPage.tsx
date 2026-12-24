@@ -23,6 +23,13 @@ const TOC = [
   { id: 'faqs', label: 'FAQs' },
 ];
 
+/** The three figures of the imaginary fund in the explained intro (same numbers as the text). */
+const EXAMPLE_FIGS: [string, string][] = [
+  ['14%', 'Imaginary fund'],
+  ['12%', 'Benchmark'],
+  ['6.5%', 'Risk-free'],
+];
+
 /** "The question it answers" column, shown under each parameter in the explained list. */
 const QUESTIONS = S.parameters.rows.map((r) => r[2]);
 
@@ -77,8 +84,17 @@ const MutualFundScreeningPage = () => (
     <Divider />
 
     {/* 4 · The 12 parameters explained */}
-    <Section id={S.explained.id} title={S.explained.title} alt>
-      <Paragraphs paras={S.explained.intro} className="svc-text svc-params-intro" />
+    <Section id={S.explained.id} title={S.explained.title} className="svc-feature">
+      <Paragraphs paras={[S.explained.intro[0]]} className="svc-text svc-params-intro" />
+      {/* the imaginary fund used in the sums, with its three figures pulled out */}
+      <div className="svc-example">
+        <div className="svc-ex-figs" aria-hidden="true">
+          {EXAMPLE_FIGS.map(([v, k]) => (
+            <div key={k}><span>{v}</span><small>{k}</small></div>
+          ))}
+        </div>
+        <p>{S.explained.intro[1]}</p>
+      </div>
       <ParamsAccordion items={S.explained.items} questions={QUESTIONS} icons={PARAM_ICONS} />
     </Section>
 

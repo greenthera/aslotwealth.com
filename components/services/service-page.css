@@ -597,3 +597,63 @@ a.svc-card:hover .svc-go svg { transform: translateX(4px); }
   .svc-params summary .svc-ic svg { width: 1.15rem; height: 1.15rem; }
   .svc-params dl { padding-left: 0; }
 }
+
+/* ── Feature panel: "The 12 parameters explained" ──────────────────
+   Dark forest panel so the page's core section stands out; white cards. */
+.svc-sec.svc-feature {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+  background:
+    radial-gradient(40rem 24rem at 100% 0%, rgba(244, 166, 8, 0.16), transparent 60%),
+    linear-gradient(160deg, var(--sv-forest), var(--sv-deep));
+  border-radius: var(--sv-radius);
+  color: #fff;
+  box-shadow: 0 30px 60px -40px rgba(2, 58, 28, 0.7);
+}
+.svc-sec.svc-feature::before,
+.svc-sec.svc-feature::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(244, 166, 8, 0.25);
+}
+.svc-sec.svc-feature::before { width: 22rem; height: 22rem; right: -8rem; top: -9rem; }
+.svc-sec.svc-feature::after { width: 13rem; height: 13rem; right: -3rem; top: -4.5rem; border-color: rgba(255, 255, 255, 0.12); }
+.svc-feature > .svc-h3 { color: #fff; border-left-color: var(--sv-marigold); }
+.svc-feature .svc-params-intro { color: rgba(255, 255, 255, 0.86); margin-bottom: 1.5rem; }
+
+/* worked-example card: the imaginary fund's three figures */
+.svc-example {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.4rem 1.3rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 166, 8, 0.35);
+  border-radius: var(--sv-radius);
+  color: rgba(255, 255, 255, 0.78);
+}
+.svc-ex-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.svc-ex-figs div { display: grid; gap: 0.2rem; }
+.svc-ex-figs div + div { padding-left: 1rem; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+.svc-ex-figs span { font: 500 clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem) / 1 var(--sv-serif); color: var(--sv-marigold); font-variant-numeric: lining-nums; }
+.svc-ex-figs small { font-size: var(--sv-small); line-height: 1.4; color: rgba(255, 255, 255, 0.7); }
+
+/* cards on the dark panel: lift on hover, gold edge when open */
+.svc-feature .svc-params details {
+  margin-bottom: 0.625rem;
+  border-color: transparent;
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s var(--sv-ease), box-shadow 0.3s var(--sv-ease);
+}
+.svc-feature .svc-params details:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -20px rgba(0, 0, 0, 0.7); }
+.svc-feature .svc-params details[open] {
+  transform: none;
+  box-shadow: inset 4px 0 var(--sv-marigold), 0 18px 32px -20px rgba(0, 0, 0, 0.7);
+}
+.svc-feature .svc-params details[open] summary { border-bottom: 1px solid var(--sv-rule); margin-bottom: 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .svc-feature .svc-params details:hover { transform: none; } }
+
+@media (max-width: 600px) {
+  .svc-sec.svc-feature { padding: 1.5rem 0.875rem 1rem; }
+  .svc-feature > .svc-h3 { margin-left: 0.25rem; }
+  .svc-example { padding: 1rem; }
+  .svc-ex-figs { gap: 0.5rem; }
+  .svc-ex-figs div + div { padding-left: 0.6rem; }
+}

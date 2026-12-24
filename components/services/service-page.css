@@ -98,11 +98,19 @@
 .svc-illo::after { content: ""; position: absolute; left: 0; top: 0; width: 4rem; height: 3px; background: var(--sv-marigold); }
 .svc-illo img { display: block; width: 100%; height: auto; }
 
+/* Tablets: keep text and illustration side by side so the right half isn't empty */
 @media (max-width: 1000px) {
-  .svc-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .svc-illo { max-width: 22rem; margin-left: 0; }
+  .svc-hero-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; }
+  .svc-hero .svc-h1 { font-size: 2.75rem; }
 }
-@media (max-width: 600px) { .svc-illo { margin-inline: auto; } }
+@media (max-width: 700px) {
+  .svc-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc-illo { max-width: 26rem; margin-inline: auto; }
+  /* phones: let the title use the full width (no "Research-" / "driven" split) */
+  .svc-hero .svc-h1 { max-width: none; margin-top: 1rem; text-wrap: pretty; }
+  .svc-acts { margin-top: 1.75rem; }
+  .svc-acts > * { flex: 1 1 100%; justify-content: center; }
+}
 
 /* ── Ribbon: a slow band of the four service names ──────────────── */
 .svc-ribbon { background: var(--sv-deep); color: #fff; overflow: hidden; border-block: 1px solid rgba(244, 166, 8, 0.35); }
@@ -413,9 +421,38 @@
 @media (max-width: 420px) { .svc-figs { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Closing band ───────────────────────────────────────────────── */
-.svc-end-band { background: var(--sv-forest); color: #fff; }
-.svc-end { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
-.svc-end .svc-h2 { color: #fff; max-width: 22ch; }
+.svc-end-band {
+  position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(60rem 30rem at 100% 0%, rgba(244, 166, 8, 0.14), transparent 60%),
+    linear-gradient(135deg, var(--sv-forest), var(--sv-deep));
+  color: #fff;
+}
+/* two faint rings on the right, echoing the sun in the illustrations */
+.svc-end-band::before,
+.svc-end-band::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%;
+  border: 1px solid rgba(244, 166, 8, 0.25); pointer-events: none;
+}
+.svc-end-band::before { width: 26rem; height: 26rem; right: -8rem; top: -10rem; }
+.svc-end-band::after { width: 16rem; height: 16rem; right: -3rem; top: -5rem; border-color: rgba(255, 255, 255, 0.12); }
+.svc-end { display: flex; flex-wrap: wrap; gap: 1.75rem 3rem; align-items: center; justify-content: space-between; }
+.svc-end .svc-h2 { color: #fff; max-width: 30ch; }
+.svc-end .svc-h2::before {
+  content: ""; display: block; width: 3rem; height: 3px; margin-bottom: 1.25rem;
+  background: var(--sv-marigold); border-radius: 2px;
+}
+/* tablets and phones: centred, so the band doesn't look half-empty */
+@media (max-width: 1000px) {
+  .svc-end { flex-direction: column; text-align: center; }
+  .svc-end .svc-h2 { max-width: 24ch; margin-inline: auto; }
+  .svc-end .svc-h2::before { margin-inline: auto; }
+  .svc-end-band::before { width: 18rem; height: 18rem; right: -7rem; top: -8rem; }
+  .svc-end-band::after { width: 11rem; height: 11rem; right: -3rem; top: -4rem; }
+}
+@media (max-width: 700px) {
+  .svc-end > :last-child { width: 100%; justify-content: center; }
+}
 
 /* ── Other services ─────────────────────────────────────────────── */
 .svc-others { background: var(--sv-surface); }
@@ -541,8 +578,21 @@ a.svc-card:hover .svc-go svg { transform: translateX(4px); }
 .svc-params dt { font-size: var(--sv-small); line-height: 1.5; font-weight: 600; color: var(--sv-growth); }
 .svc-params dd { margin-top: 0.15rem; color: rgba(20, 32, 26, 0.78); }
 @media (max-width: 600px) {
+  /* phones: tighter tinted panel so the cards inside get the width */
+  .svc-sec.alt { padding: 1.5rem 0.875rem 1rem; }
+  .svc-sec.alt > .svc-h3 { margin-left: 0.25rem; }
+  /* single "beyond" card: icon on top, text uses the full card width */
+  .svc-icons li:only-child { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 1.25rem; }
+  .svc-icons li:only-child > span:last-child { padding-top: 0; }
+  /* accordion: icon + title on one row, the question runs full width below */
   .svc-params details { padding-inline: 1rem; }
-  .svc-params summary { grid-template-columns: 2.5rem minmax(0, 1fr) 1rem; column-gap: 0.75rem; }
+  .svc-params summary {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+    grid-template-areas: "n t i" "q q q";
+    column-gap: 0.75rem;
+    align-items: center;
+  }
+  .svc-pq { margin-top: 0.5rem; }
   .svc-params summary .svc-ic { width: 2.5rem; height: 2.5rem; }
   .svc-params summary .svc-ic svg { width: 1.15rem; height: 1.15rem; }
   .svc-params dl { padding-left: 0; }

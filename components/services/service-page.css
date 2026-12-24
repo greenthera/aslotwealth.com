@@ -224,7 +224,8 @@
 }
 .svc-sec.alt .svc-icons .svc-ic { background: var(--sv-surface); }
 .svc-ic svg { width: 1.35rem; height: 1.35rem; }
-.svc-icons li:hover .svc-ic { background: var(--sv-forest); color: #fff; }
+.svc-icons li:hover .svc-ic,
+.svc-sec.alt .svc-icons li:hover .svc-ic { background: var(--sv-forest); color: #fff; }
 @media (max-width: 700px) { .svc-icons { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .svc-icons li { min-height: 0; padding: 1rem 1.1rem; } }
 
@@ -449,3 +450,100 @@ a.svc-card:hover .svc-go svg { transform: translateX(4px); }
 .svc-disc { padding-block: 2rem; border-top: 1px solid var(--sv-rule); display: grid; gap: 0.6rem; }
 .svc-disc p { max-width: 92ch; font-size: var(--sv-small); line-height: 1.6; color: rgba(20, 32, 26, 0.7); }
 .svc-disc p:first-child { font-weight: 600; color: var(--sv-forest); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Pieces used by the mutual fund screening page (same design language)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Icon list: a single item spans the full width; bold lead-in sentence */
+/* (a long single item keeps its icon level with the first line) */
+.svc-icons li:only-child { grid-column: 1 / -1; align-items: start; }
+.svc-icons li:only-child > span:last-child { padding-top: 0.6rem; }
+.svc-il { font-weight: 600; color: var(--sv-forest); }
+
+/* Steps without a title: the sentence sits level with the badge */
+.svc-steps li > div > .svc-sd:only-child { margin-top: 0; padding-top: 0.7rem; }
+
+/* Plain running text inside a section */
+.svc-text { display: grid; gap: 1rem; max-width: 68ch; color: rgba(20, 32, 26, 0.8); }
+
+/* Note: forest panel, marigold edge, marigold lead-in */
+.svc-note {
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--sv-forest);
+  color: rgba(255, 255, 255, 0.88);
+  border-left: 3px solid var(--sv-marigold);
+  border-radius: var(--sv-radius);
+}
+.svc-note strong { display: block; margin-bottom: 0.25rem; font-weight: 600; color: var(--sv-marigold); }
+
+/* Numbered table: "#" column narrow, number in tabular figures */
+.svc-table--num td:first-child,
+.svc-table--num th:first-child { width: 3.25rem; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+.svc-table--num td:nth-child(2) { font-weight: 600; color: var(--sv-forest); }
+
+@media (max-width: 640px) {
+  /* number and parameter share the card's title bar */
+  .svc-table--num tr { grid-template-columns: auto minmax(0, 1fr); }
+  .svc-table--num td { grid-column: 1 / -1; }
+  .svc-table--num td:first-child { grid-column: 1; width: auto; padding-right: 0; color: var(--sv-marigold); }
+  .svc-table--num td:nth-child(2) {
+    grid-column: 2;
+    margin: 0; border: 0;
+    padding: 0.9rem 1.1rem 0.9rem 0.75rem;
+    background: var(--sv-forest); color: #fff;
+    font: 500 var(--sv-h4) / 1.25 var(--sv-serif);
+  }
+  .svc-table--num td:nth-child(2)::before { display: none; }
+  .svc-table--num td:nth-child(3) { margin-top: 0; border-top: 0; }
+}
+
+/* "Parameters explained" accordion */
+.svc-params-intro { margin-bottom: 1.75rem; }
+.svc-params details {
+  margin-bottom: 0.5rem;
+  padding-inline: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--sv-rule);
+  border-radius: var(--sv-radius);
+  transition: border-color 0.3s var(--sv-ease);
+}
+.svc-sec.alt .svc-params details { border-color: transparent; }
+.svc-params details[open] { border-color: var(--sv-forest); box-shadow: inset 3px 0 var(--sv-marigold); }
+.svc-params summary {
+  list-style: none; cursor: pointer;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 1.5rem;
+  grid-template-areas: "n t i" "n q i";
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+}
+.svc-params summary::-webkit-details-marker { display: none; }
+/* icon badge in place of the number: spans title + question, same style as the icon lists */
+.svc-params summary .svc-ic { grid-area: n; align-self: center; }
+.svc-params summary:hover .svc-ic,
+.svc-params details[open] .svc-ic { background: var(--sv-forest); color: #fff; }
+.svc-pt { grid-area: t; font: 500 var(--sv-h4) / 1.25 var(--sv-serif); color: var(--sv-forest); }
+.svc-pq { grid-area: q; margin-top: 0.15rem; line-height: 1.55; color: var(--sv-muted); }
+.svc-params summary i {
+  grid-area: i; align-self: center; justify-self: end;
+  width: 0.6rem; height: 0.6rem;
+  border-right: 1.5px solid var(--sv-forest);
+  border-bottom: 1.5px solid var(--sv-forest);
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--sv-ease);
+}
+.svc-params details[open] summary i { transform: rotate(225deg); }
+.svc-params summary:hover .svc-pt { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.svc-params dl { display: grid; gap: 1rem; padding: 0 0 1.5rem 4rem; animation: svc-open 0.35s var(--sv-ease); }
+.svc-params dt { font-size: var(--sv-small); line-height: 1.5; font-weight: 600; color: var(--sv-growth); }
+.svc-params dd { margin-top: 0.15rem; color: rgba(20, 32, 26, 0.78); }
+@media (max-width: 600px) {
+  .svc-params details { padding-inline: 1rem; }
+  .svc-params summary { grid-template-columns: 2.5rem minmax(0, 1fr) 1rem; column-gap: 0.75rem; }
+  .svc-params summary .svc-ic { width: 2.5rem; height: 2.5rem; }
+  .svc-params summary .svc-ic svg { width: 1.15rem; height: 1.15rem; }
+  .svc-params dl { padding-left: 0; }
+}

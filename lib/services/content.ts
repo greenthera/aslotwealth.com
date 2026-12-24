@@ -42,8 +42,8 @@ export const SERVICES: ServiceSummary[] = [
     "href": "/services/mutual-fund-screening/",
     "headline": "Simple investments. Serious homework.",
     "description": "Past returns alone are a weak way to choose a fund. See the 12 parameters Aslot Wealth checks before suggesting a mutual fund scheme. AMFI-registered distributor.",
-    "built": false,
-    "updated": null
+    "built": true,
+    "updated": "2026-12-24"
   },
   {
     "slug": "tax-and-succession",
@@ -81,7 +81,8 @@ export const SERVICE_DISCLOSURE = [
 ];
 
 export type Step = { title: string; text: string };
-export type IconName = "calendar" | "home" | "briefcase" | "flow" | "wallet" | "gauge" | "users" | "scale" | "receipt";
+export type IconName = "calendar" | "home" | "briefcase" | "flow" | "wallet" | "gauge" | "users" | "scale" | "receipt" | "layers"
+  | "tag" | "updown" | "repeat" | "rank" | "trendDown" | "spark" | "bell" | "pulse" | "target" | "percent" | "copy";
 
 export const PORTFOLIO_CURATION = {
   slug: "portfolio-curation",
@@ -213,4 +214,400 @@ export const PORTFOLIO_CURATION = {
     "a": "Yes. We work with clients across India and around the world. We also help foreign individuals and organisations invest in India, subject to the rules that apply to them. KYC and most transactions can be completed online."
   }
 ],
+};
+
+export type ParamExplained = { n: number; title: string; parts: [string, string][] };
+
+/** Service 2, word for word from the document. */
+export const MUTUAL_FUND_SCREENING = {
+  slug: "mutual-fund-screening",
+  name: "Research-driven mutual fund screening",
+  path: "/services/mutual-fund-screening",
+  pageTitle: "Mutual Fund Selection on 12 Parameters | Aslot Wealth, Surat",
+  metaDescription: "Past returns alone are a weak way to choose a fund. See the 12 parameters Aslot Wealth checks before suggesting a mutual fund scheme. AMFI-registered distributor.",
+  headline: "Simple investments. Serious homework.",
+  intro: [
+    "A mutual fund is one of the simplest ways to own a diversified portfolio. Choosing one is harder, because there are many schemes and last year’s winner is always the easiest to sell.",
+    "We screen every equity scheme on the same 12 parameters before we suggest it. A fund has to earn its place on consistency, risk, cost and fit with the rest of your portfolio, not only on its recent return."
+  ],
+  /** First button in the document (hero and after the note). */
+  button: "Ask how your funds score",
+  /** Second button in the document (after "Why we use all 12 together"). */
+  buttonSecondary: "Talk to us about your funds",
+  parameters: {
+    id: "parameters",
+    title: "The 12 parameters we check",
+    head: [
+    "#",
+    "Parameter",
+    "The question it answers"
+  ],
+    rows: [
+    [
+      "1",
+      "Portfolio matches its SEBI category and stated mandate",
+      "Is the fund what its label says it is?"
+    ],
+    [
+      "2",
+      "Upside and downside capture",
+      "Does it gain more in rising markets than it loses in falling ones?"
+    ],
+    [
+      "3",
+      "3-year and 5-year rolling returns against the benchmark",
+      "How often did it beat its index, not just once but repeatedly?"
+    ],
+    [
+      "4",
+      "Quartile consistency against peers over 5 years",
+      "How regularly did it rank in the better half of its category?"
+    ],
+    [
+      "5",
+      "Sharpe ratio",
+      "How much return did it earn for the total risk taken?"
+    ],
+    [
+      "6",
+      "Sortino ratio",
+      "How much return did it earn for the downside risk taken?"
+    ],
+    [
+      "7",
+      "Alpha against the benchmark",
+      "Did the manager add anything beyond market movement?"
+    ],
+    [
+      "8",
+      "Standard deviation",
+      "How widely do its returns swing?"
+    ],
+    [
+      "9",
+      "Beta",
+      "How sharply does it react when the market moves?"
+    ],
+    [
+      "10",
+      "Treynor ratio",
+      "How much return did it earn for the market risk taken?"
+    ],
+    [
+      "11",
+      "Expense ratio",
+      "How much of your return goes in costs each year?"
+    ],
+    [
+      "12",
+      "R-squared with the benchmark",
+      "Is it truly active, or an index fund at an active fund’s price?"
+    ]
+  ],
+  },
+  beyond: {
+    id: "beyond",
+    title: "A check beyond the scheme itself",
+    items: [
+    "Portfolio overlap. We do not give this extra weight, because funds that overlap today may not overlap six months from now. Fund managers may take different positions, and if one then performs well, that should be taken into account. Overlap is temporary, not permanent, so we check it along with the other parameters."
+  ],
+    icons: ["layers"] as IconName[],
+  },
+  after: {
+    id: "after",
+    title: "What happens after the screen",
+    steps: [
+    "We match the shortlisted schemes to your risk profile and goal.",
+    "We explain why each scheme is there and what would make us change our mind.",
+    "You invest by SIP, lump sum or a staged plan.",
+    "We re-run the screen half yearly and tell you if a scheme no longer passes."
+  ],
+  },
+  note: {
+    lead: "What the screen cannot do.",
+    text: "It cannot predict returns. It removes weak candidates and forces a consistent, written reason for each choice.",
+  },
+  explained: {
+    id: "explained",
+    title: "The 12 parameters explained",
+    intro: [
+    "Most investors are shown one number: last year’s return. Here is what we look at instead, what each parameter tells us, and where each one can mislead.",
+    "Where a sum helps, we use one imaginary fund. It returned 14% a year when its benchmark returned 12% and a risk-free investment paid 6.5%. These figures are for illustration only and do not describe any real scheme."
+  ],
+    items: [
+    {
+      "n": 1,
+      "title": "Portfolio match with SEBI category and mandate",
+      "parts": [
+        [
+          "What it tells you",
+          "whether the fund is what its label says. SEBI sets rules for each category. A large cap fund must hold at least 80% in the 100 largest companies, and a small cap fund at least 65% in companies ranked 251st and below."
+        ],
+        [
+          "How we read it",
+          "we compare the actual portfolio with the category rule and the fund’s own stated approach. A flexi cap fund that has quietly become a large cap fund may be a good fund, but it is not doing the job you hired it for."
+        ],
+        [
+          "Where it can mislead",
+          "a fund can follow every rule and still be mediocre. This check decides whether a fund enters the race, not whether it wins."
+        ]
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Upside and downside capture",
+      "parts": [
+        [
+          "What it tells you",
+          "how much of the market’s rise a fund caught, and how much of its fall it suffered."
+        ],
+        [
+          "How we read it",
+          "we divide upside capture by downside capture. A fund with 95% upside and 80% downside scores 1.19, so it kept more of the good than the bad. A fund with 110% upside and 120% downside scores 0.92. It looks exciting in a rally and gives back more in a fall."
+        ],
+        [
+          "Why it matters",
+          "losses are harder to recover than they look. A 50% fall needs a 100% gain to get back to where you started."
+        ],
+        [
+          "Where it can mislead",
+          "a cautious fund and an aggressive fund can have the same ratio. We also look at the two numbers separately, to match the fund to your temperament."
+        ]
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Rolling returns against the benchmark",
+      "parts": [
+        [
+          "What it tells you",
+          "how often the fund beat its index, across many starting dates."
+        ],
+        [
+          "How we read it",
+          "ten years of data contains 85 different three-year periods if you start a new one each month. We look at how many of those the fund won, then repeat the exercise for five-year periods. A fund that wins often is more convincing than one that won once by a wide margin."
+        ],
+        [
+          "Where it can mislead",
+          "the record may belong to a manager who has since left. A history is only as useful as its link to the people running the fund today."
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Quartile consistency against peers",
+      "parts": [
+        [
+          "What it tells you",
+          "how regularly the fund ranked in the top half of its category over 60 months."
+        ],
+        [
+          "How we read it",
+          "we read this beside parameter 3, because they answer different questions. A fund can beat its index while most of its rivals do even better. A fund can also lead a weak category and still lose to the index. We want funds that do well on both."
+        ],
+        [
+          "Where it can mislead",
+          "a category can contain very different styles, so a value fund may rank low simply because growth stocks are in favour."
+        ]
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Sharpe ratio",
+      "parts": [
+        [
+          "What it tells you",
+          "how much extra return the fund earned for each unit of total risk."
+        ],
+        [
+          "How we read it",
+          "our example fund earned 7.5% above the risk-free rate, with a standard deviation of 15%. Its Sharpe ratio is 7.5 ÷ 15 = 0.50. We compare the figure only with funds in the same category."
+        ],
+        [
+          "Where it can mislead",
+          "it treats a sharp rise as risk, just like a sharp fall. That is why we never use it without the next parameter."
+        ]
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Sortino ratio",
+      "parts": [
+        [
+          "What it tells you",
+          "how much extra return the fund earned for each unit of harmful risk, counting only the falls."
+        ],
+        [
+          "How we read it",
+          "if our example fund’s downside deviation is 10%, its Sortino ratio is 7.5 ÷ 10 = 0.75. Investors do not lose sleep over sudden gains, so this is often closer to how risk feels."
+        ],
+        [
+          "Where it can mislead",
+          "in a long rising market there are few falls to measure, and almost every fund looks good."
+        ]
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Alpha",
+      "parts": [
+        [
+          "What it tells you",
+          "what the manager added beyond the return the fund’s market risk would explain."
+        ],
+        [
+          "How we read it",
+          "suppose our example fund has a beta of 0.9. For that level of market risk, the expected return was 11.45%. It earned 14%, so its alpha is 2.55%. We also check whether alpha is growing or fading over time."
+        ],
+        [
+          "Where it can mislead",
+          "alpha is only as honest as the benchmark. A fund measured against an easy index will look skilful."
+        ]
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Standard deviation",
+      "parts": [
+        [
+          "What it tells you",
+          "how widely the fund’s returns swing around their average."
+        ],
+        [
+          "How we read it",
+          "with an average return of 14% and a standard deviation of 15%, roughly two years in three would fall between a loss of 1% and a gain of 29%. If that range would make you sell in a bad year, the fund is wrong for you, however strong its record."
+        ],
+        [
+          "Where it can mislead",
+          "markets produce extreme years more often than the formula suggests."
+        ]
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Beta",
+      "parts": [
+        [
+          "What it tells you",
+          "how strongly the fund reacts when its benchmark moves."
+        ],
+        [
+          "How we read it",
+          "a beta of 0.9 suggests that the fund moves about 9% when the index moves 10%. Below 1 is calmer than the market, and above 1 is more aggressive. Neither is better. It depends on the job the fund has in your portfolio."
+        ],
+        [
+          "Where it can mislead",
+          "a low beta does not mean low risk. It may mean only that the fund’s risks come from somewhere other than the index."
+        ]
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Treynor ratio",
+      "parts": [
+        [
+          "What it tells you",
+          "how much extra return the fund earned for each unit of market risk."
+        ],
+        [
+          "How we read it",
+          "for our example fund, it is 7.5 ÷ 0.9 = 8.3. It is most useful for comparing well-diversified funds, where market risk is the main risk left."
+        ],
+        [
+          "Where it can mislead",
+          "it ignores risks specific to a concentrated portfolio. The Sharpe ratio picks those up, so we read the two together."
+        ]
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Expense ratio",
+      "parts": [
+        [
+          "What it tells you",
+          "the share of your money that goes in costs every year, in good years and bad."
+        ],
+        [
+          "How we read it",
+          "small differences compound. Suppose ₹10 lakh is invested for 15 years and earns 12% a year before costs. At a cost of 1% a year it becomes about ₹47.8 lakh. At 2% it becomes about ₹41.8 lakh. One percentage point costs roughly ₹6 lakh. (An assumed rate, not a forecast.)"
+        ],
+        [
+          "Where it can mislead",
+          "the cheapest fund is not always the best one. The question is whether you receive something of value for the extra cost."
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "title": "R-squared",
+      "parts": [
+        [
+          "What it tells you",
+          "how much of the fund’s movement is explained by its benchmark."
+        ],
+        [
+          "How we read it",
+          "an R-squared of 0.85 means the index explains 85% of the movement, and the rest comes from the manager’s choices. When an active fund gets very close to 1, you may be paying an active fee for something that behaves like an index fund. We flag such funds even when their other numbers look respectable."
+        ],
+        [
+          "Where it can mislead",
+          "for an index fund, a figure close to 1 is exactly what you want."
+        ]
+      ]
+    }
+  ] as ParamExplained[],
+  },
+  why: {
+    id: "why-all-12",
+    title: "Why we use all 12 together",
+    paras: [
+    "Each parameter has a blind spot, and another covers it. Sortino corrects Sharpe. Peer ranking corrects benchmark comparison. R-squared exposes a fund that looks steady only because it copies the index. A fund that does well on one number may be lucky. A fund that does well across all of them has given us far better reasons to consider it, although no screen can promise future returns."
+  ],
+  },
+  faqs: [
+    {
+      "q": "How do I choose a good mutual fund in India?",
+      "a": "Start with your goal and time horizon, pick the right category, and only then compare schemes. Within a category, look at rolling returns, performance against the benchmark, behaviour in falling markets, risk-adjusted return and expense ratio. Finally, check overlap with funds you already own. Aslot Wealth uses a 12-parameter screen to apply these checks the same way every time."
+    },
+    {
+      "q": "What are the 12 parameters Aslot Wealth uses to screen mutual funds?",
+      "a": "The 12 parameters are: match with the SEBI category and mandate, upside and downside capture, 3-year and 5-year rolling returns against the benchmark, quartile consistency against peers, Sharpe ratio, Sortino ratio, alpha, standard deviation, beta, Treynor ratio, expense ratio, and R-squared with the benchmark. Two further checks cover overlap with your existing funds and ongoing NAV tracking."
+    },
+    {
+      "q": "What are upside and downside capture ratios?",
+      "a": "Upside capture shows how much of a rising market a fund gained, and downside capture shows how much of a falling market it lost. A fund with 95% upside capture and 80% downside capture gained slightly less than the index in good periods but lost much less in bad ones. We look at the two together, because either number alone can mislead."
+    },
+    {
+      "q": "What is a closet index fund?",
+      "a": "A closet index fund charges an active fund’s fee while holding a portfolio that moves almost exactly like its index. R-squared helps to spot one: a value very close to 1 means the index explains nearly all of the fund’s movement. If that is what you want, an index fund usually does it at a lower cost."
+    },
+    {
+      "q": "Why not simply pick the fund with the highest past return?",
+      "a": "Because a high recent return often reflects a sector or style that happened to be in favour. Point-to-point returns also depend heavily on the start and end dates chosen. Rolling returns, which measure many overlapping periods, give a fairer view of consistency. Past performance may or may not be sustained in future."
+    },
+    {
+      "q": "What are rolling returns?",
+      "a": "Rolling returns measure a fund’s return over every possible period of a given length, such as every three-year window in the last ten years. This shows how often the fund did well, not just whether it did well between two dates."
+    },
+    {
+      "q": "How many mutual funds should I own?",
+      "a": "Many investors need fewer funds than they hold. Beyond a handful, additional equity funds often buy the same large companies again. The useful question is whether each fund does a job that no other fund in the portfolio does."
+    },
+    {
+      "q": "What is the difference between a direct plan and a regular plan?",
+      "a": "Both invest in the same portfolio, but a regular plan has a higher expense ratio because it includes the cost of distribution and service. Investments through Aslot Wealth can be done in both types of plan; regular as well as direct. The regular plan is for valuing the selection, reviews and service."
+    },
+    {
+      "q": "Should I invest through SIP or lump sum?",
+      "a": "A SIP suits regular income, and spreads your purchase price over time. A lump sum puts all the money to work at once, which helps in a rising market and hurts in a falling one. Investing regularly, and adding more when valuations are lower, can improve your long-term result. If you receive a large amount, such as sale proceeds or a bonus, a staged plan over several months is a middle path. A structured way of investing through lumpsum + STP is underrated."
+    },
+    {
+      "q": "How are mutual fund gains taxed in 2026-27?",
+      "a": "For equity-oriented funds, gains on units held over 12 months are taxed at 12.5% above ₹1.25 lakh a year, and gains on units held for 12 months or less are taxed at 20%. For debt funds bought on or after 1 April 2023, gains are taxed at your slab rate however long you hold them. Surcharge and cess are extra."
+    },
+    {
+      "q": "When should I exit a mutual fund?",
+      "a": "Exit when the reason for owning the fund has gone, not because of one poor quarter. Good reasons include the goal falling due, a change in the fund’s strategy or manager, sustained weakness against its benchmark and peers, or a change in your own situation. Check exit load and tax first."
+    }
+  ],
 };

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <!-- Research-driven mutual fund screening: 12 funds as bars, a benchmark line,
+       and a magnifier on the ones that pass. Same landscape style as illo-plan.svg. -->
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#e4efe6"/><stop offset="1" stop-color="#fff9e5"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".8" y2=".6">
+      <stop stop-color="#86b99a"/><stop offset="1" stop-color="#317961"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2=".3">
+      <stop stop-color="#ffdb78"/><stop offset="1" stop-color="#f6a500"/>
+    </linearGradient>
+    <linearGradient id="bar" x2="0" y2="1">
+      <stop stop-color="#17664b"/><stop offset="1" stop-color="#064e37"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".4" cy=".35" r=".7">
+      <stop stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#e4efe6" stop-opacity=".25"/>
+    </radialGradient>
+    <g id="tree">
+      <path d="M0 0V-21" stroke="#154d3a" stroke-width="3"/>
+      <path d="M0-83C-7-83-23-10 0-11 22-10 7-83 0-83" fill="currentColor"/>
+      <path d="M0-12V-61" stroke="#00452e" opacity=".45"/>
+    </g>
+    <clipPath id="glass"><circle cx="356" cy="196" r="58"/></clipPath>
+  </defs>
+
+  <!-- sky, sun, clouds, birds -->
+  <path fill="url(#sky)" d="M0 0H600V450H0Z"/>
+  <circle cx="478" cy="96" r="64" fill="#fff4cd"/>
+  <circle cx="478" cy="96" r="48" fill="url(#gold)"/>
+  <path fill="white" opacity=".83" d="M42 92q8-15 28-13c9-30 51-35 67-4q25-6 37 17zm318-46q6-10 23-10c10-24 40-21 48 0q19-2 25 10z"/>
+  <path stroke="#316850" stroke-width="2.5" stroke-linecap="round" d="M214 58q10-1 16 8 3-10 15-13m10 26q6-1 11 4 2-7 9-8"/>
+
+  <!-- hills -->
+  <path fill="#c8decb" d="M0 186Q92 128 196 170T404 166Q500 126 600 140V450H0Z"/>
+  <path fill="url(#hill)" d="M0 236C176 262 322 170 452 172Q532 174 600 206V450H0Z"/>
+  <use href="#tree" transform="translate(528 214) scale(.72)" color="#115a43"/>
+  <use href="#tree" transform="translate(550 222) scale(.5)" color="#337c58"/>
+  <use href="#tree" transform="translate(58 262) scale(1.2)" color="#105c41"/>
+  <use href="#tree" transform="translate(86 258) scale(.82)" color="#33805b"/>
+  <path fill="#d6e6ce" d="M0 300C190 262 352 402 600 318V450H0Z"/>
+  <path fill="#ecf1df" d="M0 362Q143 300 343 344T600 352V450H0Z"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="290" cy="372" rx="190" ry="26" fill="#1a543e" opacity=".13"/>
+
+  <!-- chart board -->
+  <rect x="132" y="128" width="300" height="232" rx="6" fill="#064e37"/>
+  <rect x="146" y="142" width="272" height="204" rx="3" fill="#ffffff"/>
+  <path stroke="#dbe2dd" stroke-width="1.5" d="M162 196H404M162 240H404M162 284H404"/>
+  <path stroke="#064e37" stroke-width="2" d="M162 166V328H406"/>
+  <!-- 12 funds: green = passes the screen, sage = screened out -->
+  <g>
+    <rect x="170" y="262" width="13" height="66" rx="2" fill="#c8decb"/>
+    <rect x="189" y="238" width="13" height="90" rx="2" fill="url(#bar)"/>
+    <rect x="208" y="276" width="13" height="52" rx="2" fill="#c8decb"/>
+    <rect x="227" y="222" width="13" height="106" rx="2" fill="url(#bar)"/>
+    <rect x="246" y="252" width="13" height="76" rx="2" fill="#c8decb"/>
+    <rect x="265" y="210" width="13" height="118" rx="2" fill="url(#bar)"/>
+    <rect x="284" y="268" width="13" height="60" rx="2" fill="#c8decb"/>
+    <rect x="303" y="200" width="13" height="128" rx="2" fill="url(#bar)"/>
+    <rect x="322" y="244" width="13" height="84" rx="2" fill="#c8decb"/>
+    <rect x="341" y="186" width="13" height="142" rx="2" fill="url(#bar)"/>
+    <rect x="360" y="230" width="13" height="98" rx="2" fill="url(#bar)"/>
+    <rect x="379" y="258" width="13" height="70" rx="2" fill="#c8decb"/>
+  </g>
+  <!-- benchmark line -->
+  <path stroke="#f4a608" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7" d="M166 256Q260 238 402 226"/>
+
+  <!-- magnifier -->
+  <path stroke="#064e37" stroke-width="16" stroke-linecap="round" d="M400 240L452 296"/>
+  <path stroke="#b97911" stroke-width="16" stroke-linecap="round" d="M434 276L452 296"/>
+  <g clip-path="url(#glass)">
+    <rect x="290" y="130" width="140" height="140" fill="#ffffff"/>
+    <path stroke="#dbe2dd" stroke-width="1.5" d="M290 196H430M290 240H430"/>
+    <rect x="296" y="170" width="20" height="190" rx="3" fill="url(#bar)"/>
+    <rect x="325" y="150" width="20" height="210" rx="3" fill="url(#bar)"/>
+    <rect x="354" y="132" width="20" height="230" rx="3" fill="url(#bar)"/>
+    <rect x="383" y="196" width="20" height="170" rx="3" fill="url(#bar)"/>
+    <path stroke="#f4a608" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 10" d="M290 218Q350 210 420 204"/>
+    <circle cx="356" cy="196" r="58" fill="url(#lens)"/>
+  </g>
+  <circle cx="356" cy="196" r="58" stroke="url(#gold)" stroke-width="10"/>
+  <path stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" d="M318 176a42 42 0 0 1 26-24"/>
+
+  <!-- pass badge -->
+  <circle cx="420" cy="140" r="22" fill="#127650"/>
+  <path stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M410 140l7 7 13-14"/>
+
+  <!-- coins -->
+  <g transform="translate(508 386)">
+    <ellipse rx="54" ry="11" fill="#17503b" opacity=".15"/>
+    <g id="coin">
+      <path fill="#d68a08" d="M-36-13v11a36 10 0 0 0 72 0v-11"/>
+      <ellipse cy="-13" rx="36" ry="10" fill="url(#gold)" stroke="#ffe094" stroke-width="2"/>
+    </g>
+    <use href="#coin" y="-13"/><use href="#coin" y="-26"/>
+  </g>
+</svg>

@@ -33,6 +33,54 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <path d="M9 9h6M9 13h6" />
     </>
   ),
+  layers: (
+    <>
+      <circle cx="9" cy="12" r="6" />
+      <circle cx="15" cy="12" r="6" />
+    </>
+  ),
+  /* "The 12 parameters explained" */
+  tag: (
+    <>
+      <path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z" />
+      <circle cx="7.5" cy="7.5" r="1" />
+    </>
+  ),
+  updown: <path d="M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4" />,
+  repeat: <path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3" />,
+  rank: (
+    <>
+      <rect x="3" y="12" width="5" height="9" rx="1" />
+      <rect x="9.5" y="5" width="5" height="16" rx="1" />
+      <rect x="16" y="9" width="5" height="12" rx="1" />
+    </>
+  ),
+  trendDown: <path d="m22 17-8.5-8.5-5 5L2 7M16 17h6v-6" />,
+  spark: (
+    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+  ),
+  bell: <path d="M2 20h20M3 20c3 0 4-14 9-14s6 14 9 14M12 6v14" />,
+  pulse: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  percent: (
+    <>
+      <path d="M19 5 5 19" />
+      <circle cx="6.5" cy="6.5" r="2.5" />
+      <circle cx="17.5" cy="17.5" r="2.5" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="8" y="8" width="14" height="14" rx="2" />
+      <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" />
+    </>
+  ),
 };
 
 export const ListIcon = ({ name }: { name: IconName }) => (

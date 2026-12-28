@@ -657,3 +657,26 @@ a.svc-card:hover .svc-go svg { transform: translateX(4px); }
   .svc-ex-figs { gap: 0.5rem; }
   .svc-ex-figs div + div { padding-left: 0.6rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Pieces used by the tax and succession page
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Feature panel with a single paragraph: big icon badge beside the text */
+.svc-feature-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.svc-feature-row .svc-ic { width: 3.5rem; height: 3.5rem; background: var(--sv-marigold); color: var(--sv-deep); }
+.svc-feature-row .svc-ic svg { width: 1.6rem; height: 1.6rem; }
+.svc-feature-text { color: rgba(255, 255, 255, 0.88); padding-top: 0.35rem; }
+@media (max-width: 600px) {
+  .svc-feature-row { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 0 0.25rem 0.5rem; }
+}
+
+/* FAQ groups ("A. Investment and tax", "B. Succession") */
+.svc-faq-group + .svc-faq-group { margin-top: 2rem; }
+.svc-faq-gt {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: var(--sv-small); line-height: 1.5; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--sv-growth);
+}
+.svc-faq-gt::after { content: ""; flex: 1; height: 1px; background: var(--sv-rule-f); }

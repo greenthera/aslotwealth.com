@@ -51,8 +51,8 @@ export const SERVICES: ServiceSummary[] = [
     "href": "/services/tax-and-succession/",
     "headline": "Grow it, keep it and pass it on.",
     "description": "Investment and tax decided together, and succession planned early, for families and business owners.",
-    "built": false,
-    "updated": null
+    "built": true,
+    "updated": "2026-12-28"
   },
   {
     "slug": "nri-and-overseas-investing",
@@ -611,3 +611,106 @@ export const MUTUAL_FUND_SCREENING = {
     }
   ],
 };
+
+/** Service 3 page, word for word from the document. */
+export const TAX_AND_SUCCESSION = {
+  slug: "tax-and-succession",
+  name: "Investment, tax and succession together",
+  path: "/services/tax-and-succession",
+  pageTitle: "Tax-Efficient Investing and Succession Planning | Aslot Wealth",
+  metaDescription: "Investment and tax decided together, and succession planned early, for families and business owners.",
+  headline: "Grow it, keep it and pass it on.",
+  intro: [
+    "An investment decision is also a tax decision. The product you choose, the name you hold it in and the date you sell it all change what you finally keep. Living abroad or investing overseas? See our NRI and overseas investing page.",
+    "We bring these decisions to one table. Aslot Wealth handles the investments. Tax advice is provided by an associated chartered accountancy practice, under a separate engagement and for a separate fee."
+  ],
+  button: "Bring your questions",
+  together: {
+    "id": "together",
+    "title": "Investment and tax, decided together",
+    "head": [
+      "Stage",
+      "Investment question",
+      "Tax question"
+    ],
+    "rows": [
+      [
+        "Before you invest",
+        "Does this suit the goal and the risk you can take?",
+        "Whose name should it be in, and how will the return be taxed?"
+      ],
+      [
+        "While you hold",
+        "Is it still doing its job?",
+        "Is advance tax due? Are there losses to set off?"
+      ],
+      [
+        "When you exit",
+        "Do you need the money, or a better home for it?",
+        "Is the holding period complete? Can the sale be spread across tax years?"
+      ],
+      [
+        "When you pass it on",
+        "Can your family manage what they receive?",
+        "Do the nominations match the Will? What will the heir pay on sale?"
+      ]
+    ]
+  },
+  succession: {
+    "id": "succession",
+    "title": "Succession planning",
+    "paras": [
+      "We help you list what you own, check how each asset is held and line up nominations with your Will, so that your family is not left searching."
+    ]
+  },
+  who: {
+    id: "who-this-is-for",
+    title: "Who this is for",
+    items: [
+      "Business owners whose personal and business money overlap",
+      "Families with assets spread across several names",
+      "Anyone expecting a large one-time inflow, such as a property or business sale",
+      "Parents who want a clear handover to the next generation"
+    ],
+    icons: ["briefcase", "users", "wallet", "home"] as IconName[],
+  },
+  faqGroups: [
+    {
+      "title": "A. Investment and tax",
+      "faqs": [
+        {
+          "q": "How are investment planning and tax planning connected?",
+          "a": "Two investments with the same return can leave you with different amounts, because interest, short-term gains and long-term gains are taxed differently. We compare options on what remains after tax. Tax should shape a good investment decision, not justify a poor one."
+        },
+        {
+          "q": "How can I legally reduce tax on my investments?",
+          "a": "Common methods are holding equity investments beyond 12 months, using the ₹1.25 lakh yearly exemption on long-term equity gains, setting off capital losses and filing on time so that unused losses carry forward. Holding an asset in a family member’s name can help in some cases, but clubbing rules may tax the income back to the giver. The right answer depends on your full tax position."
+        },
+        {
+          "q": "What is tax-loss harvesting?",
+          "a": "It means selling an investment at a loss and setting that loss off against taxable gains. A long-term loss can be set off only against long-term gains. A short-term loss can be set off against either. Do it only if the sale also makes investment sense after costs."
+        }
+      ]
+    },
+    {
+      "title": "B. Succession",
+      "faqs": [
+        {
+          "q": "Does a nominee become the owner of my mutual funds or shares?",
+          "a": "No. A nominee receives the asset and holds it for the legal heirs. In Shakti Yezdani v. Jayanand Jayant Salgaonkar (December 2023), the Supreme Court held that nomination for shares and securities does not override succession law."
+        },
+        {
+          "q": "Do I need a Will if I have added nominees?",
+          "a": "In most cases, yes. A nomination makes transfer faster but does not decide ownership. Your Will does, and the two should name the same people wherever possible."
+        },
+        {
+          "q": "Does India have inheritance tax?",
+          "a": "India does not currently levy inheritance or estate tax. Tax can arise when the heir earns income from the asset or sells it, and the original owner’s cost and holding period generally carry over. Assets held abroad may be taxed in that country."
+        }
+      ]
+    }
+  ],
+};
+
+/** All Service 3 FAQs in page order (for the FAQPage schema). */
+export const TAX_AND_SUCCESSION_FAQS = TAX_AND_SUCCESSION.faqGroups.flatMap((g) => g.faqs);

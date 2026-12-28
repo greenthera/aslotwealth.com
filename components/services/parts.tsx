@@ -193,20 +193,38 @@ export const ParamsAccordion = ({
   </div>
 );
 
-/** FAQs as native <details>; each question is an h3. */
-export const Faqs = ({ faqs }: { faqs: { q: string; a: string }[] }) => (
+type Faq = { q: string; a: string };
+
+const FaqList = ({ faqs }: { faqs: Faq[] }) => (
+  <div className="svc-faq">
+    {faqs.map((f) => (
+      <details key={f.q}>
+        <summary>
+          <h3>{f.q}</h3>
+          <i aria-hidden="true" />
+        </summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+);
+
+/**
+ * FAQs as native <details>; each question is an h3. Pass `groups` instead of
+ * `faqs` when the document splits them under labels (e.g. "A. Investment and tax").
+ */
+export const Faqs = ({ faqs, groups }: { faqs?: Faq[]; groups?: { title: string; faqs: Faq[] }[] }) => (
   <Section id="faqs" title="FAQs">
-    <div className="svc-faq">
-      {faqs.map((f) => (
-        <details key={f.q}>
-          <summary>
-            <h3>{f.q}</h3>
-            <i aria-hidden="true" />
-          </summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
+    {groups ? (
+      groups.map((g) => (
+        <div key={g.title} className="svc-faq-group">
+          <p className="svc-faq-gt">{g.title}</p>
+          <FaqList faqs={g.faqs} />
+        </div>
+      ))
+    ) : (
+      <FaqList faqs={faqs ?? []} />
+    )}
   </Section>
 );
 

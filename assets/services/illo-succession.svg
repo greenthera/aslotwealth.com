@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <!-- Investment, tax and succession together: "Grow it, keep it and pass it on".
+       A family tree that bears coins (grow), a sealed Will beside it (pass it on),
+       a home and a coin stack (keep). Same landscape style as illo-plan.svg. -->
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#e4efe6"/><stop offset="1" stop-color="#fff9e5"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".8" y2=".6">
+      <stop stop-color="#86b99a"/><stop offset="1" stop-color="#317961"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2=".3">
+      <stop stop-color="#ffdb78"/><stop offset="1" stop-color="#f6a500"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".6" y2="1">
+      <stop stop-color="#2f8a5f"/><stop offset="1" stop-color="#064e37"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#f3f1e6"/>
+    </linearGradient>
+    <g id="tree">
+      <path d="M0 0V-21" stroke="#154d3a" stroke-width="3"/>
+      <path d="M0-83C-7-83-23-10 0-11 22-10 7-83 0-83" fill="currentColor"/>
+      <path d="M0-12V-61" stroke="#00452e" opacity=".45"/>
+    </g>
+    <g id="fruit">
+      <circle r="9" fill="url(#gold)" stroke="#ffe094" stroke-width="1.5"/>
+      <path stroke="#b97911" stroke-width="1.6" stroke-linecap="round" d="M-3-3h6M-3 0h6M0 0l-3 4"/>
+    </g>
+  </defs>
+
+  <!-- sky, sun, clouds, birds -->
+  <path fill="url(#sky)" d="M0 0H600V450H0Z"/>
+  <circle cx="112" cy="92" r="60" fill="#fff4cd"/>
+  <circle cx="112" cy="92" r="45" fill="url(#gold)"/>
+  <path fill="white" opacity=".83" d="M380 84q8-15 28-13c9-30 51-35 67-4q25-6 37 17zM170 48q6-10 23-10c10-24 40-21 48 0q19-2 25 10z"/>
+  <path stroke="#316850" stroke-width="2.5" stroke-linecap="round" d="M470 128q10-1 16 8 3-10 15-13m10 26q6-1 11 4 2-7 9-8"/>
+
+  <!-- hills -->
+  <path fill="#c8decb" d="M0 176Q110 132 220 168T420 160Q510 130 600 150V450H0Z"/>
+  <path fill="url(#hill)" d="M0 222C150 196 300 250 450 210Q530 190 600 214V450H0Z"/>
+  <use href="#tree" transform="translate(40 250) scale(.9)" color="#115a43"/>
+  <use href="#tree" transform="translate(64 256) scale(.6)" color="#337c58"/>
+  <use href="#tree" transform="translate(568 232) scale(.8)" color="#105c41"/>
+  <path fill="#d6e6ce" d="M0 300C190 262 352 402 600 318V450H0Z"/>
+  <path fill="#ecf1df" d="M0 362Q143 300 343 344T600 352V450H0Z"/>
+
+  <!-- home (keep it) -->
+  <g transform="translate(430 258)">
+    <ellipse cx="50" cy="86" rx="70" ry="10" fill="#1a543e" opacity=".14"/>
+    <path fill="#fff9e5" d="M6 34H94V86H6Z"/>
+    <path fill="#064e37" d="M-6 40L50-6 106 40 96 46 50 8 4 46Z"/>
+    <path fill="#f4a608" d="M40 56H60V86H40Z"/>
+    <path fill="#c8decb" stroke="#064e37" stroke-width="2" d="M16 50H32V66H16ZM68 50H84V66H68Z"/>
+    <path fill="#064e37" d="M74 4H86V26L74 16Z"/>
+  </g>
+
+  <!-- family tree bearing coins (grow it) -->
+  <ellipse cx="292" cy="372" rx="120" ry="18" fill="#1a543e" opacity=".14"/>
+  <path fill="#5b3a1e" d="M282 372C286 330 284 300 270 270L282 266C292 288 296 300 298 318 304 296 314 282 330 270L338 280C318 298 306 330 306 372Z"/>
+  <path fill="#7a5130" opacity=".6" d="M290 372C292 336 292 312 284 290L290 288C296 306 298 334 298 372Z"/>
+  <circle cx="300" cy="196" r="92" fill="url(#leaf)"/>
+  <circle cx="238" cy="226" r="56" fill="#1f7a4c"/>
+  <circle cx="362" cy="228" r="58" fill="#17664b"/>
+  <circle cx="300" cy="146" r="56" fill="#2f8a5f"/>
+  <path fill="#ffffff" opacity=".12" d="M250 160a64 64 0 0 1 70-56 70 70 0 0 0-70 56Z"/>
+  <use href="#fruit" x="262" y="160"/>
+  <use href="#fruit" x="330" y="140"/>
+  <use href="#fruit" x="300" y="212"/>
+  <use href="#fruit" x="230" y="236"/>
+  <use href="#fruit" x="372" y="232"/>
+  <use href="#fruit" x="348" y="190"/>
+  <use href="#fruit" x="252" y="200"/>
+
+  <!-- sealed Will (pass it on) -->
+  <g transform="translate(104 236) rotate(-8)">
+    <path fill="#1a543e" opacity=".14" d="M8 132H112L118 140H14Z"/>
+    <rect width="104" height="132" rx="4" fill="url(#paper)" stroke="#064e37" stroke-width="3"/>
+    <path fill="#064e37" d="M16 18H72V26H16Z"/>
+    <path stroke="#c8decb" stroke-width="4" stroke-linecap="round" d="M16 44H88M16 58H88M16 72H76M16 86H84"/>
+    <path stroke="#064e37" stroke-width="2.5" stroke-linecap="round" d="M16 112q8-10 14 0t14-2 12 4"/>
+    <circle cx="80" cy="108" r="15" fill="url(#gold)" stroke="#b97911" stroke-width="2"/>
+    <path stroke="#b97911" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M73 108l5 5 9-10"/>
+    <path fill="#f4a608" d="M72 120l-4 16 7-4 5 6 2-16Z"/>
+  </g>
+
+  <!-- coins (keep it) -->
+  <g transform="translate(398 388)">
+    <ellipse rx="46" ry="10" fill="#17503b" opacity=".15"/>
+    <g id="coin">
+      <path fill="#d68a08" d="M-30-12v10a30 9 0 0 0 60 0v-10"/>
+      <ellipse cy="-12" rx="30" ry="9" fill="url(#gold)" stroke="#ffe094" stroke-width="2"/>
+    </g>
+    <use href="#coin" y="-12"/>
+  </g>
+</svg>

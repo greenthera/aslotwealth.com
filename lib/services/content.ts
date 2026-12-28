@@ -60,8 +60,8 @@ export const SERVICES: ServiceSummary[] = [
     "href": "/services/nri-and-overseas-investing/",
     "headline": "Money across borders, with someone who answers.",
     "description": "Help for NRIs and foreign investors investing in India, and for Indians investing abroad, including ODI and EB-5. We reply within 2 hours during our working day.",
-    "built": false,
-    "updated": null
+    "built": true,
+    "updated": "2026-12-28"
   }
 ];
 
@@ -82,7 +82,7 @@ export const SERVICE_DISCLOSURE = [
 
 export type Step = { title: string; text: string };
 export type IconName = "calendar" | "home" | "briefcase" | "flow" | "wallet" | "gauge" | "users" | "scale" | "receipt" | "layers"
-  | "tag" | "updown" | "repeat" | "rank" | "trendDown" | "spark" | "bell" | "pulse" | "target" | "percent" | "copy";
+  | "tag" | "updown" | "repeat" | "rank" | "trendDown" | "spark" | "bell" | "pulse" | "target" | "percent" | "copy" | "globe" | "plane" | "send" | "doc" | "building" | "clock";
 
 export const PORTFOLIO_CURATION = {
   slug: "portfolio-curation",
@@ -714,3 +714,156 @@ export const TAX_AND_SUCCESSION = {
 
 /** All Service 3 FAQs in page order (for the FAQPage schema). */
 export const TAX_AND_SUCCESSION_FAQS = TAX_AND_SUCCESSION.faqGroups.flatMap((g) => g.faqs);
+
+/** Service 4 page, word for word from the document. */
+export const NRI_AND_OVERSEAS = {
+  slug: "nri-and-overseas-investing",
+  name: "NRI and overseas investing",
+  path: "/services/nri-and-overseas-investing",
+  pageTitle: "NRI Investing, Overseas Investment and EB-5 | Aslot Wealth",
+  metaDescription: "Help for NRIs and foreign investors investing in India, and for Indians investing abroad, including ODI and EB-5. We reply within 2 hours during our working day.",
+  headline: "Money across borders, with someone who answers.",
+  intro: [
+    "Whether you live abroad and invest in India, or live in India and invest abroad, two sets of questions arrive together: where to invest, and what the foreign exchange and tax rules allow. Aslot Wealth handles mutual fund investments in India. Tax and FEMA work is done by an associated chartered accountancy practice, under a separate engagement and for a separate fee."
+  ],
+  replyTime: {
+    "lead": "Our reply time:",
+    "text": "We reply within 2 hours during our working day."
+  },
+  button: "Talk to our NRI Wealth Desk",
+  nriDesk: {
+    id: "nri-wealth-desk",
+    title: "NRI Wealth Desk: for Indians and investors living abroad",
+    items: [
+      "Mutual fund investing in India after NRI KYC, through NRE or NRO accounts",
+      "A review of investments and folios you opened before you moved abroad",
+      "Capital gains, tax deducted at source and tax treaty (DTAA) relief",
+      "Sending money back overseas, with the required certificates",
+      "Planning your return to India"
+    ],
+    icons: ["wallet", "layers", "receipt", "send", "plane"] as IconName[],
+  },
+  abroad: {
+    id: "investing-outside-india",
+    title: "Investing outside India: for residents",
+    items: [
+      "Sending money under the Liberalised Remittance Scheme (LRS)",
+      "Overseas portfolio investment, such as listed foreign shares and funds",
+      "Overseas direct investment (ODI), such as a stake in an unlisted foreign company",
+      "Reporting foreign assets and income in your Indian tax return"
+    ],
+    icons: ["send", "globe", "building", "doc"] as IconName[],
+  },
+  eb5: {
+    id: "eb-5",
+    title: "EB-5: US residency through investment",
+    paras: [
+      "EB-5 is a US programme under which an investor, spouse and unmarried children under 21 can apply for green cards by investing in a US business that creates at least 10 full-time jobs. For Indian families, moving the money lawfully and proving where it came from need as much care as choosing the project."
+    ],
+    items: [
+      "Planning remittances from India under LRS, including family members’ limits",
+      "Preparing funds flow and source of funds documentation, as a paid engagement with our associated chartered accountancy practice",
+      "Working out the Indian tax position, including tax collected at source",
+      "Coordinating with your US immigration attorney, who files the petition"
+    ],
+    icons: ["users", "doc", "percent", "scale"] as IconName[],
+  },
+  foreign: {
+    "id": "foreign-organisations",
+    "title": "Foreign organisations investing in India",
+    "paras": [
+      "We help you understand the route that applies, such as foreign direct investment or registration as a foreign portfolio investor, and the FEMA and tax compliance that follows."
+    ]
+  },
+  who: {
+    id: "who-this-is-for",
+    title: "Who this is for",
+    items: [
+      "NRIs, OCIs and foreign nationals investing in India",
+      "Residents investing or setting up a business overseas",
+      "Families considering US residency through EB-5",
+      "Foreign organisations entering India"
+    ],
+    icons: ["globe", "briefcase", "users", "building"] as IconName[],
+  },
+  faqGroups: [
+    {
+      "title": "A. NRIs and foreign investors",
+      "faqs": [
+        {
+          "q": "I have moved abroad. Can I keep my Indian mutual funds?",
+          "a": "Generally yes, but tell your bank and fund houses about your new status, update your KYC to non-resident and move to NRE or NRO accounts. Residential status is defined differently under FEMA and income-tax law, so check both."
+        },
+        {
+          "q": "Can NRIs in the US or Canada invest in Indian mutual funds?",
+          "a": "Yes, but not with every fund house. Because of US and Canadian reporting rules, some do not accept these investors and others set extra conditions. Tax in your country of residence also needs checking before you invest."
+        },
+        {
+          "q": "Can a foreign national with no Indian origin invest in India?",
+          "a": "Yes, in many cases. Since June 2026, an individual living outside India can buy listed Indian shares under the portfolio route, holding less than 10% of any one company, within an overall limit for all such individuals. Extra restrictions apply to investors linked to countries that share a land border with India. Eligibility for mutual funds depends on your status and the fund house."
+        },
+        {
+          "q": "How are NRIs taxed on Indian mutual funds?",
+          "a": "For equity funds, gains on units held over 12 months are taxed at 12.5% above ₹1.25 lakh, and shorter-term gains at 20%, plus surcharge and cess. Tax is deducted at source when you redeem. A tax treaty with your country may help avoid double taxation."
+        },
+        {
+          "q": "Can I take my money back out of India?",
+          "a": "Balances in an NRE account can be sent abroad freely. From an NRO account, you can send up to USD 1 million in a financial year after paying tax, usually with Form 145 and a chartered accountant’s certificate in Form 146."
+        }
+      ]
+    },
+    {
+      "title": "B. Investing overseas from India",
+      "faqs": [
+        {
+          "q": "How much can a resident individual invest outside India?",
+          "a": "Up to USD 250,000 per person per financial year under LRS. This limit also covers other remittances such as travel, education and gifts."
+        },
+        {
+          "q": "What is the difference between portfolio and direct investment overseas?",
+          "a": "Buying a small holding in a listed foreign company is usually portfolio investment. Buying shares in an unlisted foreign company, or taking 10% or more or control of a listed one, is usually direct investment (ODI), which has its own conditions and reporting. Exceptions apply, for example to some employee share plans."
+        },
+        {
+          "q": "Can I set up my own company abroad?",
+          "a": "A resident individual can, within the LRS limit, if the company runs a genuine operating business outside financial services. Restrictions apply to subsidiaries under a company you control. Get the structure checked before you send money."
+        },
+        {
+          "q": "Is tax collected when I send money abroad to invest?",
+          "a": "Yes. Tax collected at source (TCS) is 20% on investment remittances above ₹10 lakh in a financial year. It is not an extra tax: you can claim credit for it against your tax liability."
+        },
+        {
+          "q": "Do I have to report foreign investments in India?",
+          "a": "Yes. A resident and ordinarily resident taxpayer must disclose foreign assets and income in the tax return. Missing this can bring heavy penalties, even where the amount is small."
+        }
+      ]
+    },
+    {
+      "title": "C. EB-5",
+      "faqs": [
+        {
+          "q": "What is the minimum EB-5 investment?",
+          "a": "For petitions filed up to 31 December 2026, it is USD 800,000 in a targeted employment area or infrastructure project and USD 1,050,000 elsewhere. By law both amounts are adjusted for inflation from 1 January 2027. Confirm the revised figures with your US immigration attorney before you invest. Fees and expenses are extra."
+        },
+        {
+          "q": "How can an Indian family fund an EB-5 investment?",
+          "a": "Each resident can send up to USD 250,000 a financial year under LRS, so the investment usually needs more than one year, family members’ gifts, or both. Every contributor’s source of funds must be documented, and 20% tax is collected at source on each person’s investment remittances above ₹10 lakh a year. Get FEMA and tax advice before the first transfer."
+        },
+        {
+          "q": "Is there a waiting list for Indians?",
+          "a": "In the unreserved category, yes, for applicants born in India. The reserved categories for rural, high-unemployment and infrastructure projects show no backlog in the January 2027 US visa bulletin. This can change in any month, and processing still takes time."
+        },
+        {
+          "q": "Is the EB-5 programme permanent?",
+          "a": "Not the regional centre route, which most investors use. It is authorised until 30 September 2027. Petitions filed after 30 September 2026 do not have the legal protection given to earlier ones if the route lapses."
+        },
+        {
+          "q": "Are my money and green card guaranteed?",
+          "a": "No. EB-5 requires your capital to be at risk. You can lose money, and the petition can be refused."
+        }
+      ]
+    }
+  ],
+};
+
+/** All Service 4 FAQs in page order (for the FAQPage schema). */
+export const NRI_AND_OVERSEAS_FAQS = NRI_AND_OVERSEAS.faqGroups.flatMap((g) => g.faqs);

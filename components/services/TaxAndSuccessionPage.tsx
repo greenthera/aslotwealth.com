@@ -1,7 +1,11 @@
 import { DataTable, Divider, Faqs, IconList, InlineCta, Paragraphs, Section, ServiceFrame } from '@/components/services/parts';
 import { ListIcon } from '@/components/services/icons';
-import { TAX_AND_SUCCESSION as S } from '@/lib/services/content';
+import { SERVICES, TAX_AND_SUCCESSION as S } from '@/lib/services/content';
 import illoSuccession from '@/assets/services/illo-succession.svg';
+
+/* "See our NRI and overseas investing page." links to that page once it is built. */
+const nri = SERVICES.find((x) => x.slug === 'nri-and-overseas-investing');
+const INTRO_LINKS = nri?.built ? [{ text: 'NRI and overseas investing page', href: nri.href }] : [];
 
 const TOC = [
   { id: S.together.id, label: S.together.title },
@@ -19,6 +23,7 @@ const TaxAndSuccessionPage = () => (
     illustration={illoSuccession}
     toc={TOC}
     intro={S.intro}
+    introLinks={INTRO_LINKS}
   >
     {/* 1 · Investment and tax, decided together (stage by stage) */}
     <Section id={S.together.id} title={S.together.title}>

@@ -148,10 +148,35 @@ export const Note = ({ lead, text }: { lead: string; text: string }) => (
   </p>
 );
 
-export const Paragraphs = ({ paras, className = 'svc-text' }: { paras: string[]; className?: string }) => (
+/** A phrase inside a paragraph that should link to another page (same words, no rewording). */
+export type TextLink = { text: string; href: string };
+
+/** Renders `p`, turning the first occurrence of each link's text into a link. */
+const withLinks = (p: string, links: TextLink[]): React.ReactNode => {
+  const link = links.find((l) => p.includes(l.text));
+  if (!link) return p;
+  const k = p.indexOf(link.text);
+  return (
+    <>
+      {p.slice(0, k)}
+      <Link prefetch={false} href={link.href} className="svc-link">{link.text}</Link>
+      {withLinks(p.slice(k + link.text.length), links.filter((l) => l !== link))}
+    </>
+  );
+};
+
+export const Paragraphs = ({
+  paras,
+  className = 'svc-text',
+  links = [],
+}: {
+  paras: string[];
+  className?: string;
+  links?: TextLink[];
+}) => (
   <div className={className}>
     {paras.map((p) => (
-      <p key={p}>{p}</p>
+      <p key={p}>{withLinks(p, links)}</p>
     ))}
   </div>
 );
@@ -237,12 +262,14 @@ type FrameProps = {
   illustration: StaticImageData;
   toc: { id: string; label: string }[];
   intro: string[];
+  /** Phrases in the intro that link to other pages. */
+  introLinks?: TextLink[];
   /** The page's own sections (everything between the lead-in and the stats). */
   children: React.ReactNode;
 };
 
 /** Everything a service page shares around its own content. */
-export const ServiceFrame = ({ slug, name, headline, button, illustration, toc, intro, children }: FrameProps) => {
+export const ServiceFrame = ({ slug, name, headline, button, illustration, toc, intro, introLinks = [], children }: FrameProps) => {
   const others = SERVICES.filter((s) => s.slug !== slug);
 
   return (
@@ -300,7 +327,7 @@ export const ServiceFrame = ({ slug, name, headline, button, illustration, toc, 
         <ServiceToc items={toc} />
 
         <div className="svc-content">
-          <Paragraphs paras={intro} className="svc-lead" />
+          <Paragraphs paras={intro} className="svc-lead" links={introLinks} />
           {children}
         </div>
       </div>

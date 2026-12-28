@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <!-- NRI and overseas investing: "Money across borders". A globe with a flight
+       path between two pins, coins on both sides. Same landscape style as illo-plan.svg. -->
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#e4efe6"/><stop offset="1" stop-color="#fff9e5"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".8" y2=".6">
+      <stop stop-color="#86b99a"/><stop offset="1" stop-color="#317961"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2=".3">
+      <stop stop-color="#ffdb78"/><stop offset="1" stop-color="#f6a500"/>
+    </linearGradient>
+    <radialGradient id="sea" cx=".38" cy=".32" r=".8">
+      <stop stop-color="#2f8a5f"/><stop offset="1" stop-color="#064e37"/>
+    </radialGradient>
+    <clipPath id="ball"><circle cx="300" cy="200" r="112"/></clipPath>
+    <g id="tree">
+      <path d="M0 0V-21" stroke="#154d3a" stroke-width="3"/>
+      <path d="M0-83C-7-83-23-10 0-11 22-10 7-83 0-83" fill="currentColor"/>
+      <path d="M0-12V-61" stroke="#00452e" opacity=".45"/>
+    </g>
+    <g id="pin">
+      <path fill="#f4a608" stroke="#fff" stroke-width="2.5" d="M0 0C-4-8-12-14-12-22a12 12 0 0 1 24 0C12-14 4-8 0 0Z"/>
+      <circle cy="-22" r="4.5" fill="#fff"/>
+    </g>
+    <g id="coin">
+      <path fill="#d68a08" d="M-30-12v10a30 9 0 0 0 60 0v-10"/>
+      <ellipse cy="-12" rx="30" ry="9" fill="url(#gold)" stroke="#ffe094" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- sky, sun, clouds, birds -->
+  <path fill="url(#sky)" d="M0 0H600V450H0Z"/>
+  <circle cx="500" cy="88" r="58" fill="#fff4cd"/>
+  <circle cx="500" cy="88" r="43" fill="url(#gold)"/>
+  <path fill="white" opacity=".83" d="M30 104q8-15 28-13c9-30 51-35 67-4q25-6 37 17zM360 52q6-10 23-10c10-24 40-21 48 0q19-2 25 10z"/>
+  <path stroke="#316850" stroke-width="2.5" stroke-linecap="round" d="M170 70q10-1 16 8 3-10 15-13m10 26q6-1 11 4 2-7 9-8"/>
+
+  <!-- hills -->
+  <path fill="#c8decb" d="M0 190Q100 140 210 176T420 170Q510 140 600 156V450H0Z"/>
+  <path fill="url(#hill)" d="M0 240C160 214 300 266 450 224Q530 204 600 226V450H0Z"/>
+  <use href="#tree" transform="translate(52 262) scale(1.05)" color="#105c41"/>
+  <use href="#tree" transform="translate(80 258) scale(.7)" color="#33805b"/>
+  <use href="#tree" transform="translate(556 244) scale(.8)" color="#115a43"/>
+  <path fill="#d6e6ce" d="M0 300C190 262 352 402 600 318V450H0Z"/>
+  <path fill="#ecf1df" d="M0 362Q143 300 343 344T600 352V450H0Z"/>
+
+  <!-- globe stand -->
+  <ellipse cx="300" cy="384" rx="120" ry="16" fill="#1a543e" opacity=".14"/>
+  <path stroke="#064e37" stroke-width="7" stroke-linecap="round" d="M182 236a124 124 0 0 0 200 74"/>
+  <path fill="#064e37" d="M292 318h16v44h-16Z"/>
+  <path fill="#064e37" d="M250 362h100a8 8 0 0 1 8 8v6H242v-6a8 8 0 0 1 8-8Z"/>
+
+  <!-- globe -->
+  <circle cx="300" cy="200" r="112" fill="url(#sea)"/>
+  <g clip-path="url(#ball)">
+    <!-- stylised land masses -->
+    <path fill="#86b99a" d="M196 120c18-14 46-16 60-6 10 8 4 22-8 26-14 4-18 16-10 26 10 12 2 28-14 30-20 2-38-14-42-34-3-16 2-32 14-42Z"/>
+    <path fill="#c8decb" d="M276 150c14-6 32-2 40 8 6 8 18 8 26 2 10-8 28-4 34 8 6 14-4 26-18 28-12 2-16 12-12 22 6 16-6 32-22 36-12 3-18-8-20-20-2-14-14-18-24-14-14 6-26-4-24-18 2-12 8-24 20-52Z"/>
+    <path fill="#86b99a" d="M330 262c12-4 26 2 30 12 4 12-8 22-20 20-14-2-22-26-10-32Z"/>
+    <path fill="#c8decb" d="M232 248c10-2 18 6 16 16-2 8-12 12-18 6-6-6-6-20 2-22Z"/>
+    <!-- grid -->
+    <g stroke="#fff" stroke-opacity=".22" stroke-width="1.5">
+      <ellipse cx="300" cy="200" rx="112" ry="38"/>
+      <ellipse cx="300" cy="200" rx="52" ry="112"/>
+      <path d="M188 200h224M300 88v224"/>
+    </g>
+    <!-- highlight -->
+    <path fill="#fff" opacity=".12" d="M210 150a100 100 0 0 1 90-62 112 112 0 0 0-90 62Z"/>
+  </g>
+  <circle cx="300" cy="200" r="112" stroke="#064e37" stroke-width="4"/>
+
+  <!-- flight path between two pins -->
+  <path stroke="#f4a608" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9" d="M232 146C262 62 380 62 352 206"/>
+  <use href="#pin" x="232" y="150"/>
+  <use href="#pin" x="352" y="210"/>
+  <!-- plane on the path -->
+  <g transform="translate(312 86) rotate(28)">
+    <path fill="#fff" stroke="#064e37" stroke-width="2.5" stroke-linejoin="round" d="M-20 0 22-4c5 0 5 8 0 8L-20 4l-6 10h-6l4-14-4-14h6Z"/>
+    <path fill="#064e37" d="M-2 0 10-18h6L10 0Zm0 4 12 18h6L10 4Z"/>
+  </g>
+
+  <!-- coins on both sides -->
+  <g transform="translate(118 392)">
+    <ellipse rx="46" ry="10" fill="#17503b" opacity=".15"/>
+    <use href="#coin"/><use href="#coin" y="-12"/>
+  </g>
+  <g transform="translate(480 396)">
+    <ellipse rx="46" ry="10" fill="#17503b" opacity=".15"/>
+    <use href="#coin"/><use href="#coin" y="-12"/><use href="#coin" y="-24"/>
+  </g>
+</svg>

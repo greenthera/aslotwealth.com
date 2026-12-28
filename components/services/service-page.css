@@ -703,21 +703,46 @@ a.svc-card:hover .svc-go svg { transform: translateX(4px); }
 
 /* EB-5 feature panel: intro paragraph, then the four cards */
 .svc-eb5-intro { margin-bottom: 1.75rem; padding-top: 0; }
-/* on the dark panel the list reads as light glass rows, not white cards */
-.svc-feature .svc-icons { gap: 0.75rem; }
-.svc-feature .svc-icons li {
-  align-items: start;
+/* on the dark panel the list is one glass panel with hairline rows:
+   no boxes of uneven height, gold outline icons */
+.svc-feature .svc-icons {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--sv-radius);
+}
+.svc-feature .svc-icons li,
+.svc-feature .svc-icons li:last-child:nth-child(odd) {
+  grid-column: auto;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
   min-height: 0;
-  padding: 1.1rem 1.25rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.9);
+  padding: 1.1rem 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.92);
   box-shadow: none;
 }
-.svc-feature .svc-icons li > span:last-child { padding-top: 0.55rem; }
-.svc-feature .svc-icons .svc-ic { background: rgba(244, 166, 8, 0.16); color: var(--sv-marigold); }
-.svc-feature .svc-icons li:hover { border-color: rgba(244, 166, 8, 0.55); background: rgba(255, 255, 255, 0.09); box-shadow: none; }
+.svc-feature .svc-icons li:last-child { border-bottom: 0; }
+.svc-feature .svc-icons .svc-ic {
+  width: 2.75rem; height: 2.75rem;
+  background: transparent;
+  border: 1.5px solid var(--sv-marigold);
+  color: var(--sv-marigold);
+}
+.svc-feature .svc-icons .svc-ic svg { width: 1.2rem; height: 1.2rem; }
+.svc-feature .svc-icons li:hover { background: none; border-color: rgba(255, 255, 255, 0.12); box-shadow: none; }
 .svc-feature .svc-icons li:hover .svc-ic { background: var(--sv-marigold); color: var(--sv-deep); }
+@media (max-width: 600px) {
+  .svc-feature .svc-icons { padding: 0.25rem 1rem; }
+  .svc-feature .svc-icons li,
+  .svc-feature .svc-icons li:last-child:nth-child(odd) { align-items: start; }
+  .svc-feature .svc-icons li > span:last-child { padding-top: 0.45rem; }
+}
 
 /* A phrase in running text that links to another page */
 .svc-link { color: var(--sv-forest); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

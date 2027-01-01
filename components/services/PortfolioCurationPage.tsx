@@ -12,7 +12,7 @@ import {
   splitLead,
 } from '@/components/services/parts';
 import { PORTFOLIO_CURATION as S } from '@/lib/services/content';
-import illoPlan from '@/assets/services/illo-plan.svg';
+import illoPlan from '@/assets/services/illo-plan.webp';
 import teamPragnesh from '@/assets/services/team-pragnesh.jpg';
 import teamSeema from '@/assets/services/team-seema.jpg';
 import teamIshan from '@/assets/services/team-ishan.jpg';

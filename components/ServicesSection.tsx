@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Reveal from '@/components/motion/Reveal';
 import { SERVICES } from '@/lib/services/content';
-import illoPlan from '@/assets/services/illo-plan.svg';
-import illoScreen from '@/assets/services/illo-screen.svg';
-import illoSuccession from '@/assets/services/illo-succession.svg';
-import illoGlobe from '@/assets/services/illo-globe.svg';
+import illoPlan from '@/assets/services/illo-plan.webp';
+import illoScreen from '@/assets/services/illo-screen.webp';
+import illoSuccession from '@/assets/services/illo-succession.webp';
+import illoGlobe from '@/assets/services/illo-globe.webp';
 
 /** Each service page's hero illustration, reused on its card. */
 const ILLUSTRATION: Record<string, StaticImageData> = {
@@ -47,7 +47,7 @@ const ServicesSection = () => {
                   className="absolute left-0 top-0 z-10 h-[3px] w-14 bg-marigold transition-[width] duration-500 ease-soft-io group-hover:w-full"
                 />
                 {ILLUSTRATION[s.slug] && (
-                  <div className="aspect-[16/7] overflow-hidden bg-surface">
+                  <div className="aspect-[4/3] overflow-hidden bg-surface">
                     <Image
                       src={ILLUSTRATION[s.slug]}
                       alt=""

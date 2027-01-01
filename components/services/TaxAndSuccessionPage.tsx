@@ -1,7 +1,7 @@
 import { DataTable, Divider, Faqs, IconList, InlineCta, Paragraphs, Section, ServiceFrame } from '@/components/services/parts';
 import { ListIcon } from '@/components/services/icons';
 import { SERVICES, TAX_AND_SUCCESSION as S } from '@/lib/services/content';
-import illoSuccession from '@/assets/services/illo-succession.svg';
+import illoSuccession from '@/assets/services/illo-succession.webp';
 
 /* "See our NRI and overseas investing page." links to that page once it is built. */
 const nri = SERVICES.find((x) => x.slug === 'nri-and-overseas-investing');

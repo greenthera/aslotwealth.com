@@ -12,7 +12,7 @@ import {
   Steps,
 } from '@/components/services/parts';
 import { MUTUAL_FUND_SCREENING as S, type IconName } from '@/lib/services/content';
-import illoScreen from '@/assets/services/illo-screen.svg';
+import illoScreen from '@/assets/services/illo-screen.webp';
 
 const TOC = [
   { id: S.parameters.id, label: S.parameters.title },

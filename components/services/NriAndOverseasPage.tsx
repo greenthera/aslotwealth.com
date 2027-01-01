@@ -1,7 +1,7 @@
 import { Divider, Faqs, IconList, InlineCta, Paragraphs, Section, ServiceFrame } from '@/components/services/parts';
 import { ListIcon } from '@/components/services/icons';
 import { NRI_AND_OVERSEAS as S } from '@/lib/services/content';
-import illoGlobe from '@/assets/services/illo-globe.svg';
+import illoGlobe from '@/assets/services/illo-globe.webp';
 
 const TOC = [
   { id: S.nriDesk.id, label: S.nriDesk.title },

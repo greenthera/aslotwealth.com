@@ -95,7 +95,11 @@ const Navigation = () => {
         setUnderline((u) => (u.on ? { ...u, on: false } : u));
         return;
       }
-      setUnderline({ left: el.offsetLeft, width: el.offsetWidth, on: true });
+      /* Measure against the <nav>, not offsetLeft: the Services link sits inside
+         its dropdown wrapper, so its offsetLeft would be 0 (under "About Us"). */
+      const nav = el.closest('nav');
+      const left = nav ? el.getBoundingClientRect().left - nav.getBoundingClientRect().left : el.offsetLeft;
+      setUnderline({ left, width: el.offsetWidth, on: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [active, scrolled]);

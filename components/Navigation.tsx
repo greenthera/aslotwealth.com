@@ -4,19 +4,23 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import logo from '@/assets/images/logo.png';
 import { Button } from '@/components/ui/button';
 import { NAV_LINKS, PHONE_DISPLAY, PHONE_HREF, WA_DEFAULT } from '@/lib/site';
+import { SERVICES } from '@/lib/services/content';
 
 /**
- * Flat navigation. The dropdown mega-menus were removed: the site has no
- * Services or About sub-pages to put in them, so they were scaffolding for
- * content that does not exist.
+ * Flat navigation, except "Services": it scrolls to the homepage section and
+ * opens a small dropdown of the service pages (hover or keyboard focus).
  */
+
+/** Service pages that exist, for the dropdown and the mobile sub-links. */
+const SERVICE_LINKS = SERVICES.filter((s) => s.built);
 
 /** Section ids in document order, for the sliding active underline. */
 const SECTION_FOR = new Map([
+  ['services', '/#services'],
   ['about', '/#about'],
   ['team', '/#about'],
   ['process', '/#process'],
@@ -31,10 +35,17 @@ const Navigation = () => {
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const [sectionActive, setSectionActive] = useState('');
 
-  const active = isHome ? sectionActive : pathname.startsWith('/blog') ? '/#insights' : '';
+  const active = isHome
+    ? sectionActive
+    : pathname.startsWith('/blog')
+      ? '/#insights'
+      : pathname.startsWith('/services')
+        ? '/#services'
+        : '';
 
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [underline, setUnderline] = useState({ left: 0, width: 0, on: false });
@@ -139,22 +150,51 @@ const Navigation = () => {
               />
             </Link>
 
-            <nav className="relative hidden items-center gap-8 lg:flex" aria-label="Main">
-              {NAV_LINKS.map((l) => (
-                <Link prefetch={false}
-                  key={l.href}
-                  ref={(el) => {
-                    linkRefs.current[l.href] = el;
-                  }}
-                  href={l.href}
-                  onClick={go(l.href)}
-                  aria-current={active === l.href ? 'true' : undefined}
-                  className={`py-1 text-[0.9375rem] transition-colors duration-150 ${active === l.href ? 'text-forest' : 'text-ink/70 hover:text-forest'
-                    }`}
-                >
-                  {l.label}
-                </Link>
-              ))}
+            <nav className="relative hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Main">
+              {NAV_LINKS.map((l) => {
+                const link = (
+                  <Link prefetch={false}
+                    key={l.href}
+                    ref={(el) => {
+                      linkRefs.current[l.href] = el;
+                    }}
+                    href={l.href}
+                    onClick={go(l.href)}
+                    aria-current={active === l.href ? 'true' : undefined}
+                    className={`inline-flex items-center gap-1 whitespace-nowrap py-1 text-[0.9375rem] transition-colors duration-150 ${active === l.href ? 'text-forest' : 'text-ink/70 hover:text-forest'
+                      }`}
+                  >
+                    {l.label}
+                    {l.href === '/#services' && (
+                      <ChevronDown size={14} aria-hidden className="transition-transform duration-200 group-hover/svc:rotate-180 group-focus-within/svc:rotate-180" />
+                    )}
+                  </Link>
+                );
+                if (l.href !== '/#services' || !SERVICE_LINKS.length) return link;
+                return (
+                  <div key={l.href} className="group/svc relative">
+                    {link}
+                    {/* Dropdown: shown on hover or when a link inside has keyboard focus */}
+                    <div className="invisible absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within/svc:visible group-focus-within/svc:opacity-100 group-hover/svc:visible group-hover/svc:opacity-100">
+                      <ul className="border border-border bg-canvas p-2 shadow-[0_24px_48px_-24px_rgba(3,81,39,0.35)]">
+                        {SERVICE_LINKS.map((sv) => (
+                          <li key={sv.slug}>
+                            <Link
+                              prefetch={false}
+                              href={sv.href}
+                              aria-current={pathname === sv.href.replace(/\/$/, '') || pathname === sv.href ? 'page' : undefined}
+                              className="block border-l-2 border-transparent px-4 py-3 transition-colors duration-150 hover:border-marigold hover:bg-surface aria-[current=page]:border-forest aria-[current=page]:bg-surface"
+                            >
+                              <span className="block text-[0.9375rem] font-medium text-forest">{sv.name}</span>
+                              <span className="mt-0.5 block font-serif text-[1.0625rem] italic leading-snug text-growth">{sv.headline}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              })}
 
               <span
                 aria-hidden
@@ -187,7 +227,10 @@ const Navigation = () => {
 
             <button
               type="button"
-              onClick={() => setMobileOpen(true)}
+              onClick={() => {
+                setServicesOpen(false);
+                setMobileOpen(true);
+              }}
               className="-mr-2 flex size-11 items-center justify-center text-forest lg:hidden"
               aria-label="Open menu"
               aria-expanded={mobileOpen}
@@ -214,16 +257,65 @@ const Navigation = () => {
           </div>
 
           <nav className="container-page flex-1 overflow-y-auto" aria-label="Mobile">
-            {NAV_LINKS.map((l) => (
-              <Link prefetch={false}
-                key={l.href}
-                href={l.href}
-                onClick={go(l.href)}
-                className="block border-b border-border py-5 font-serif text-[1.625rem] text-forest"
-              >
-                {l.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((l) =>
+              l.href === '/#services' && SERVICE_LINKS.length ? (
+                <div key={l.href} className="border-b border-border">
+                  {/* Tablet/phone: the service pages fold away under "Services" */}
+                  <button
+                    type="button"
+                    onClick={() => setServicesOpen((o) => !o)}
+                    aria-expanded={servicesOpen}
+                    aria-controls="mobile-services"
+                    className="flex w-full items-center justify-between py-5 text-left font-serif text-[1.625rem] text-forest"
+                  >
+                    {l.label}
+                    <ChevronDown
+                      size={22}
+                      aria-hidden
+                      className={`transition-transform duration-300 ease-soft-io ${servicesOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                  <div
+                    id="mobile-services"
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-soft-io ${servicesOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                  >
+                    <ul className="overflow-hidden" inert={!servicesOpen}>
+                      {SERVICE_LINKS.map((sv) => (
+                        <li key={sv.slug}>
+                          <Link
+                            prefetch={false}
+                            href={sv.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="ml-1 block border-l-2 border-marigold/60 py-2.5 pl-4 text-[1.0625rem] text-ink/75 hover:text-forest"
+                          >
+                            {sv.name}
+                          </Link>
+                        </li>
+                      ))}
+                      <li>
+                        <Link
+                          prefetch={false}
+                          href={l.href}
+                          onClick={go(l.href)}
+                          className="mb-5 ml-1 flex items-center gap-1.5 border-l-2 border-marigold/60 py-2.5 pl-4 text-[0.9375rem] font-semibold text-forest"
+                        >
+                          All services <span aria-hidden>→</span>
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <Link prefetch={false}
+                  key={l.href}
+                  href={l.href}
+                  onClick={go(l.href)}
+                  className="block border-b border-border py-5 font-serif text-[1.625rem] text-forest"
+                >
+                  {l.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="container-page shrink-0 border-t border-border py-5">

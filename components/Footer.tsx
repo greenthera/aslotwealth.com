@@ -4,9 +4,11 @@ import { InstagramIcon, LinkedInIcon } from '@/components/BrandIcons';
 import logo from '@/assets/images/footer_logo.png';
 import { DISCLAIMER_MF, EMAIL } from '@/lib/site';
 import { CookieSettings } from '@/components/CookieConsent';
+import { SERVICES } from '@/lib/services/content';
 
 const QUICK = [
   { href: '/#home', label: 'Home' },
+  { href: '/#services', label: 'Services' },
   { href: '/#about', label: 'About Us' },
   { href: '/#process', label: 'Our Process' },
   { href: '/#insights', label: 'Insights' },
@@ -25,7 +27,7 @@ const Footer = () => (
   <footer className="bg-forest text-white">
     <div className="container-page py-16 md:py-20">
       <div className="grid gap-y-12 md:grid-cols-12 md:gap-x-12">
-        <div className="md:col-span-5">
+        <div className="md:col-span-12 lg:col-span-4">
           <Image
             src={logo}
             alt="Aslot Wealth Advisor"
@@ -58,7 +60,20 @@ const Footer = () => (
           </div>
         </div>
 
-        <nav className="md:col-span-3" aria-label="Quick links">
+        <nav className="md:col-span-4 lg:col-span-3" aria-label="Services">
+          <h2 className="meta font-medium text-white/75">Services</h2>
+          <ul className="mt-4 space-y-2.5">
+            {SERVICES.filter((s) => s.built).map((s) => (
+              <li key={s.slug}>
+                <Link href={s.href} prefetch={false} className="prose-sm-x text-white/65 hover:text-white">
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav className="md:col-span-4 lg:col-span-2" aria-label="Quick links">
           <h2 className="meta font-medium text-white/75">Quick links</h2>
           <ul className="mt-4 space-y-2.5">
             {QUICK.map((l) => (
@@ -72,7 +87,7 @@ const Footer = () => (
           </ul>
         </nav>
 
-        <nav className="md:col-span-4" aria-label="Legal">
+        <nav className="md:col-span-4 lg:col-span-3" aria-label="Legal">
           <h2 className="meta font-medium text-white/75">Legal</h2>
           <ul className="mt-4 space-y-2.5">
             {LEGAL.map((l) => (

@@ -8,6 +8,7 @@ import JourneySection from '@/components/JourneySection';
 import Navigation from '@/components/Navigation';
 import ProcessSection from '@/components/ProcessSection';
 import SectionScroll from '@/components/SectionScroll';
+import ServicesSection from '@/components/ServicesSection';
 import StatsBar from '@/components/StatsBar';
 import ValuePillars from '@/components/ValuePillars';
 
@@ -31,6 +32,7 @@ export default function HomeClient({ children }: { children?: React.ReactNode })
         <HeroSection />
         <StatsBar />
         <ValuePillars />
+        <ServicesSection />
         <JourneySection />
         <AboutSection />
         <ProcessSection />

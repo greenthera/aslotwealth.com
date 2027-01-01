@@ -12,6 +12,7 @@ export const WA_DEFAULT = waLink(
 
 export const NAV_LINKS = [
   { href: '/#about', label: 'About Us' },
+  { href: '/#services', label: 'Services' },
   { href: '/#process', label: 'Process' },
   { href: '/#stories', label: 'Client Stories' },
   { href: '/#insights', label: 'Insights' },

@@ -63,8 +63,10 @@ const ServicesSection = () => {
                   <p className="mt-2 font-serif text-[1.25rem] italic leading-snug text-growth">
                     {s.headline}
                   </p>
-                  <p className="mt-4 text-[1.0625rem] leading-[1.7] text-ink/70">{s.description}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.9375rem] font-semibold text-forest">
+                  <p className="mb-6 mt-4 text-[1.0625rem] leading-[1.7] text-ink/70">{s.description}</p>
+                  {/* Solid marigold button, same look as the site's CTA buttons.
+                      A span, not a <button>: the whole card is already the link. */}
+                  <span className="mt-auto inline-flex h-11 w-fit items-center gap-2 self-start rounded-sm bg-marigold px-5 text-[0.9375rem] font-medium text-ink transition-colors duration-150 group-hover:bg-marigold/85">
                     Explore this service
                     <ArrowRight
                       size={17}

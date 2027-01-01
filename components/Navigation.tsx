@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { ChartPie, ChevronDown, Globe, Landmark, Menu, MessageCircle, Phone, SearchCheck, X, type LucideIcon } from 'lucide-react';
 import logo from '@/assets/images/logo.png';
 import { Button } from '@/components/ui/button';
 import { NAV_LINKS, PHONE_DISPLAY, PHONE_HREF, WA_DEFAULT } from '@/lib/site';
@@ -18,6 +18,14 @@ import { SERVICES } from '@/lib/services/content';
 /** Service pages that exist, for the dropdown and the mobile sub-links. */
 const SERVICE_LINKS = SERVICES.filter((s) => s.built);
 
+/** One icon per service, matched to what it does. */
+const SERVICE_ICON: Record<string, LucideIcon> = {
+  'portfolio-curation': ChartPie,
+  'mutual-fund-screening': SearchCheck,
+  'tax-and-succession': Landmark,
+  'nri-and-overseas-investing': Globe,
+};
+
 /** Section ids in document order, for the sliding active underline. */
 const SECTION_FOR = new Map([
   ['services', '/#services'],
@@ -28,6 +36,20 @@ const SECTION_FOR = new Map([
   ['insights', '/#insights'],
   ['contact', '/#contact'],
 ]);
+
+/** Service icon in a soft circle; fills forest green on hover / current page. */
+const ServiceIcon = ({ slug, small = false }: { slug: string; small?: boolean }) => {
+  const Icon = SERVICE_ICON[slug];
+  if (!Icon) return null;
+  return (
+    <span
+      aria-hidden
+      className={`flex shrink-0 items-center justify-center rounded-full bg-forest/[0.07] text-forest transition-colors duration-200 group-hover/item:bg-forest group-hover/item:text-white group-aria-[current=page]/item:bg-forest group-aria-[current=page]/item:text-white ${small ? 'size-8' : 'mt-0.5 size-10'}`}
+    >
+      <Icon size={small ? 16 : 19} strokeWidth={1.7} />
+    </span>
+  );
+};
 
 const Navigation = () => {
   const pathname = usePathname();
@@ -179,7 +201,7 @@ const Navigation = () => {
                   <div key={l.href} className="group/svc relative">
                     {link}
                     {/* Dropdown: shown on hover or when a link inside has keyboard focus */}
-                    <div className="invisible absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within/svc:visible group-focus-within/svc:opacity-100 group-hover/svc:visible group-hover/svc:opacity-100">
+                    <div className="invisible absolute left-1/2 top-full z-50 w-[26rem] -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within/svc:visible group-focus-within/svc:opacity-100 group-hover/svc:visible group-hover/svc:opacity-100">
                       <ul className="border border-border bg-canvas p-2 shadow-[0_24px_48px_-24px_rgba(3,81,39,0.35)]">
                         {SERVICE_LINKS.map((sv) => (
                           <li key={sv.slug}>
@@ -187,10 +209,13 @@ const Navigation = () => {
                               prefetch={false}
                               href={sv.href}
                               aria-current={pathname === sv.href.replace(/\/$/, '') || pathname === sv.href ? 'page' : undefined}
-                              className="block border-l-2 border-transparent px-4 py-3 transition-colors duration-150 hover:border-marigold hover:bg-surface aria-[current=page]:border-forest aria-[current=page]:bg-surface"
+                              className="group/item flex items-start gap-3.5 border-l-2 border-transparent px-4 py-3 transition-colors duration-150 hover:border-marigold hover:bg-surface aria-[current=page]:border-forest aria-[current=page]:bg-surface"
                             >
-                              <span className="block text-[0.9375rem] font-medium text-forest">{sv.name}</span>
-                              <span className="mt-0.5 block font-serif text-[1.0625rem] italic leading-snug text-growth">{sv.headline}</span>
+                              <ServiceIcon slug={sv.slug} />
+                              <span className="min-w-0">
+                                <span className="block text-[0.9375rem] font-medium text-forest">{sv.name}</span>
+                                <span className="mt-0.5 block font-serif text-[1.0625rem] italic leading-snug text-growth">{sv.headline}</span>
+                              </span>
                             </Link>
                           </li>
                         ))}
@@ -290,8 +315,9 @@ const Navigation = () => {
                             prefetch={false}
                             href={sv.href}
                             onClick={() => setMobileOpen(false)}
-                            className="ml-1 block border-l-2 border-marigold/60 py-2.5 pl-4 text-[1.0625rem] text-ink/75 hover:text-forest"
+                            className="ml-1 flex items-center gap-3 border-l-2 border-marigold/60 py-2.5 pl-4 text-[1.0625rem] text-ink/75 hover:text-forest"
                           >
+                            <ServiceIcon slug={sv.slug} small />
                             {sv.name}
                           </Link>
                         </li>
